@@ -3,8 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
 import { RESTAURANT, RESTAURANT_PHONE_LINK, RESTAURANT_WHATSAPP_LINK } from '../data/site-config';
 import cateringPackages from '../data/catering.json';
-import chefHearth from '../assets/herosection.png';
-import heroTandooriKebab from '../assets/hero_tandoori_kebab.png';
+import cateringBuffet from '../assets/catering_buffet_daylight.jpg';
+import cateringSetup from '../assets/catering_setup_daylight.jpg';
 
 const tiers = cateringPackages.filter(p => !p.isFixedPrice);
 const starterPackage = cateringPackages.find(p => p.isFixedPrice);
@@ -47,7 +47,7 @@ const occasions = [
 
       <div class="lg:col-span-5">
         <div class="rounded-3xl overflow-hidden border border-white/15 shadow-2xl aspect-[16/11]">
-          <Image src={chefHearth} alt="Chef preparing fresh Punjabi dishes for catering" class="w-full h-full object-cover" loading="eager" />
+          <Image src={cateringBuffet} alt="Professional Indian catering buffet table with chafing dishes of Paneer Butter Masala, Dal Tadka, Veg Biryani and Tandoori Tikka" class="w-full h-full object-cover" loading="eager" />
         </div>
       </div>
     </div>
@@ -143,20 +143,28 @@ const occasions = [
     </div>
   </section>
 
-  <!-- Fixed House Party Combo + Delivery Areas -->
+  <!-- Fixed House Party Combo + Delivery Areas (Aligned Equal-Height Cards) -->
   <section class="py-12 md:py-16 px-5 md:px-10 bg-cream">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       {starterPackage && (
-        <div class="lg:col-span-6 editorial-card p-6 sm:p-8 space-y-5">
-          <div class="flex items-center justify-between">
-            <span class="px-3 py-1 rounded-full bg-bronze-tint text-bronze text-xs font-bold uppercase tracking-wider">
-              {starterPackage.badge}
-            </span>
-            <span class="font-headline text-2xl sm:text-3xl font-extrabold text-forest">{starterPackage.price}</span>
+        <div class="lg:col-span-6 editorial-card p-6 sm:p-8 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-4">
+              <span class="px-3 py-1 rounded-full bg-bronze-tint text-bronze text-xs font-bold uppercase tracking-wider">
+                {starterPackage.badge}
+              </span>
+              <span class="font-headline text-2xl sm:text-3xl font-extrabold text-forest">{starterPackage.price}</span>
+            </div>
+            <h3 class="font-headline text-2xl sm:text-3xl font-extrabold text-forest">{starterPackage.name}</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">{starterPackage.description}</p>
+            <ul class="space-y-2.5 pt-2 text-sm text-ink border-t border-forest/10">
+              <li class="flex items-center gap-2.5"><span class="text-forest font-bold">✓</span><span>Freshly cooked Punjabi &amp; Indo-Chinese selections</span></li>
+              <li class="flex items-center gap-2.5"><span class="text-forest font-bold">✓</span><span>Hygienic hot-case packaging for easy home serving</span></li>
+              <li class="flex items-center gap-2.5"><span class="text-forest font-bold">✓</span><span>Pure Veg &amp; Mix (Veg + Non-Veg) customization</span></li>
+              <li class="flex items-center gap-2.5"><span class="text-forest font-bold">✓</span><span>On-time doorstep delivery across Surat</span></li>
+            </ul>
           </div>
-          <h3 class="font-headline text-2xl font-extrabold text-forest">{starterPackage.name}</h3>
-          <p class="text-sm text-ink-muted leading-relaxed">{starterPackage.description}</p>
-          <div class="flex flex-wrap gap-3 pt-1">
+          <div class="flex flex-wrap gap-3 pt-6 mt-6 border-t border-forest/10">
             <a href={RESTAURANT_WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full bg-forest text-cream-warm hover:bg-forest-deep font-headline font-bold text-xs uppercase tracking-wider transition-colors">
               Book ₹4,999 Combo
             </a>
@@ -167,15 +175,15 @@ const occasions = [
         </div>
       )}
 
-      <div class="lg:col-span-6 space-y-5">
-        <div class="rounded-2xl overflow-hidden aspect-[16/9] border border-forest/12 shadow-sm">
-          <Image src={heroTandooriKebab} alt="Tandoori catering platters" class="w-full h-full object-cover" loading="lazy" />
+      <div class="lg:col-span-6 editorial-card overflow-hidden flex flex-col justify-between">
+        <div class="aspect-[16/10] w-full overflow-hidden">
+          <Image src={cateringSetup} alt="Organized Indian house-party and office catering table setup in daylight" class="w-full h-full object-cover" loading="lazy" />
         </div>
-        <div>
-          <h3 class="font-headline text-xl font-extrabold text-forest mb-3">We Deliver Catering Across Surat</h3>
+        <div class="p-6 sm:p-7 space-y-3">
+          <h3 class="font-headline text-xl font-extrabold text-forest">We Deliver Catering Across Surat</h3>
           <div class="flex flex-wrap gap-2">
             {['Magdalla', 'Dumas Road', 'Vesu', 'Piplod', 'Adajan', 'Pal', 'Katargam'].map(area => (
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-forest/15 text-xs font-bold text-forest">
+              <span class="px-3.5 py-1.5 rounded-full bg-cream border border-forest/15 text-xs font-bold text-forest">
                 {area}
               </span>
             ))}

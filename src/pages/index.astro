@@ -3,9 +3,11 @@ import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
 import { RESTAURANT, RESTAURANT_PHONE_LINK, RESTAURANT_WHATSAPP_LINK, RESTAURANT_EMAIL_LINK } from '../data/site-config';
 import menuItems from '../data/menu.json';
-import heroTandooriKebab from '../assets/hero_tandoori_kebab.png';
-import chefHearth from '../assets/herosection.png';
-import hearthSpacePreview from '../assets/hearth_space_preview.png';
+import tandoorDaylight from '../assets/tandoor_daylight.jpg';
+import punjabiDaylight from '../assets/punjabi_daylight.jpg';
+import matkaDaylight from '../assets/matka_daylight.jpg';
+import chineseDaylight from '../assets/chinese_daylight.jpg';
+import spaceDaylight from '../assets/space_daylight.jpg';
 
 const featuredNames = [
   'Non Veg. Thali',
@@ -29,8 +31,8 @@ const signatureCategories = [
     tag: 'Charcoal Grilled',
     desc: 'Reshmi Tikka, Banjara, Tangdi Kebab & Matki Tikka roasted live over glowing charcoal.',
     href: '/menu#tandoor-starters',
-    image: heroTandooriKebab,
-    alt: 'Charcoal grilled tandoori tikka platter at Grill & Chill',
+    image: tandoorDaylight,
+    alt: 'Charcoal grilled tandoori tikka platter in natural daylight',
   },
   {
     num: '02',
@@ -38,8 +40,8 @@ const signatureCategories = [
     tag: 'Rich Gravies & Naan',
     desc: 'Paneer Angara, Paneer Tikka Masala, Kaju Curry & Cheese specials served with butter naan.',
     href: '/menu#punjabi-veg',
-    image: chefHearth,
-    alt: 'Chef plating fresh Punjabi curry and naan',
+    image: punjabiDaylight,
+    alt: 'Fresh Punjabi paneer tikka masala, dal tadka and butter naan in daylight',
   },
   {
     num: '03',
@@ -47,8 +49,8 @@ const signatureCategories = [
     tag: 'Slow-Cooked Dum',
     desc: 'Matka Chicken & Mutton Biryani alongside bone & boneless Chicken Handi & Butter Chicken.',
     href: '/menu#chicken-matka',
-    image: hearthSpacePreview,
-    alt: 'Warm dining hearth and matka specialties',
+    image: matkaDaylight,
+    alt: 'Steaming terracotta Matka Chicken Biryani and Butter Chicken in daylight',
   },
   {
     num: '04',
@@ -56,8 +58,8 @@ const signatureCategories = [
     tag: 'Wok Tossed Fresh',
     desc: 'Crispy Veg & Paneer Manchurian, Schezwan Fried Rice, Hakka Noodles & Tikka Rolls.',
     href: '/menu#chinese',
-    image: heroTandooriKebab,
-    alt: 'Freshly tossed starters and dishes',
+    image: chineseDaylight,
+    alt: 'Veg Hakka Noodles, Manchurian, Paneer Chilli and Tikka Roll in daylight',
   },
 ];
 ---
@@ -87,7 +89,7 @@ const signatureCategories = [
             href="/menu"
             class="px-7 py-3.5 rounded-full bg-cream-warm text-forest hover:bg-white font-headline font-bold text-sm tracking-wide text-center transition-colors shadow-md"
           >
-            Explore Full Menu ({menuItems.length} Dishes)
+            Explore Full Menu
           </a>
           <a
             href={RESTAURANT_WHATSAPP_LINK}
@@ -102,7 +104,7 @@ const signatureCategories = [
         <!-- Quick Trust Strip -->
         <div class="grid grid-cols-3 gap-3 pt-4 border-t border-white/15 max-w-lg text-left">
           <div>
-            <p class="font-headline text-lg sm:text-xl font-extrabold text-white">{menuItems.length} Dishes</p>
+            <p class="font-headline text-lg sm:text-xl font-extrabold text-white">Made Fresh</p>
             <p class="text-[11px] sm:text-xs text-cream-warm/70">Dine-in &amp; Parcel</p>
           </div>
           <div>
@@ -120,7 +122,7 @@ const signatureCategories = [
       <div class="lg:col-span-5">
         <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/4]">
           <Image
-            src={heroTandooriKebab}
+            src={tandoorDaylight}
             alt="Charcoal-grilled tandoori platter at Grill & Chill Surat"
             class="w-full h-full object-cover"
             loading="eager"
@@ -222,7 +224,7 @@ const signatureCategories = [
           href="/menu"
           class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-forest text-cream-warm hover:bg-forest-deep font-headline font-bold text-sm tracking-wide transition-colors shadow-sm"
         >
-          View Complete {menuItems.length}-Item Menu →
+          View Complete Menu →
         </a>
       </div>
     </div>
@@ -374,7 +376,7 @@ const signatureCategories = [
               <span class="text-sm font-bold text-ink-muted">/ 5.0</span>
             </div>
             <div class="text-bronze text-lg tracking-wider mt-1">★★★★★</div>
-            <p class="text-xs text-ink-muted mt-2">Based on 1,800+ Google, Zomato &amp; dine-in reviews in Surat.</p>
+            <p class="text-xs text-ink-muted mt-2">Based on 1,800+ Google, Swiggy &amp; dine-in reviews in Surat.</p>
           </div>
           <div class="space-y-2.5">
             <a
@@ -515,7 +517,7 @@ const signatureCategories = [
               ></iframe>
             </div>
             <div id="space-view-container" class="hidden absolute inset-0 z-10">
-              <Image src={hearthSpacePreview} alt="Grill & Chill dining area and live tandoor kitchen" class="w-full h-full object-cover" loading="lazy" />
+              <Image src={spaceDaylight} alt="Bright daylight dining room at Grill & Chill" class="w-full h-full object-cover" loading="lazy" />
             </div>
           </div>
         </div>

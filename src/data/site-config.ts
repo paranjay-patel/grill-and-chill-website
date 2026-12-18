@@ -6,6 +6,7 @@ export const RESTAURANT = {
   email: "grillandchill4321@gmail.com",
   instagram: "https://www.instagram.com/grill.and.chill_/",
   instagramHandle: "@grill.and.chill_",
+  swiggyUrl: "https://www.swiggy.com/city/surat/grill-and-chill-piplod-rest1492850",
   googleReviewLink: "https://share.google/0E6jicH0EZ0CzsQ3f",
   mapsLink:
     "https://www.google.com/maps/place/Grill+%26+Chill/@21.146208,72.759325,15z/data=!4m6!3m5!1s0x3be0527f87e48501:0xcce1104d05e07735!8m2!3d21.146208!4d72.759325!16s%2Fg%2F11c6t0k6d4",

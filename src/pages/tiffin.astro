@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
 import { RESTAURANT, RESTAURANT_WHATSAPP_LINK, RESTAURANT_PHONE_LINK } from '../data/site-config';
 import tiffinPlans from '../data/tiffin.json';
-import chefHearth from '../assets/herosection.png';
+import tiffinHero from '../assets/tiffin_hero.jpg';
 
 const audiences = [
   {
@@ -62,7 +62,7 @@ const audiences = [
 
       <div class="lg:col-span-5">
         <div class="rounded-3xl overflow-hidden border border-white/15 shadow-2xl aspect-[16/11]">
-          <Image src={chefHearth} alt="Freshly cooked daily tiffin curries and rotis" class="w-full h-full object-cover" loading="eager" />
+          <Image src={tiffinHero} alt="Freshly packed daily tiffin lunch with butter rotis, paneer butter masala, dal fry, jeera rice and salad" class="w-full h-full object-cover" loading="eager" />
         </div>
       </div>
     </div>

@@ -1,104 +1,15 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { RESTAURANT, RESTAURANT_PHONE_LINK, RESTAURANT_WHATSAPP_LINK } from '../data/site-config';
 ---
-
-<Layout
-  title="Order Online & Takeaway | Grill & Chill Surat"
-  activeTab="zomato"
-  description="Order from Grill & Chill Surat via WhatsApp Pre-Order (dine-in menu prices) or find us on Swiggy and Zomato."
->
-  <section class="bg-forest text-cream-warm py-12 md:py-16 px-5 md:px-10">
-    <div class="max-w-4xl mx-auto text-center space-y-4">
-      <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-bronze-light text-xs font-bold uppercase tracking-wider">
-        Takeaway &bull; Local Delivery &bull; Apps
-      </span>
-      <h1 class="font-headline text-3xl sm:text-5xl font-extrabold text-cream-warm">
-        Order Online or Pre-Order Takeaway
-      </h1>
-      <p class="text-sm sm:text-base text-cream-warm/80 max-w-2xl mx-auto">
-        Enjoy fresh charcoal-grilled dishes at your home or office. Order direct on WhatsApp for regular menu prices, or order through Swiggy &amp; Zomato.
-      </p>
-    </div>
-  </section>
-
-  <section class="py-12 md:py-16 px-5 md:px-10 bg-cream">
-    <div class="max-w-5xl mx-auto space-y-8">
-      <!-- Option 1: Direct Pre-Order / Takeaway (Recommended) -->
-      <div class="editorial-card p-6 sm:p-8 border-2 border-forest/25 bg-white">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="space-y-2.5 max-w-xl">
-            <span class="inline-block px-3 py-1 rounded-full bg-bronze-tint text-bronze text-xs font-bold uppercase tracking-wider">
-              Best Value &bull; Dine-In Menu Rates
-            </span>
-            <h2 class="font-headline text-2xl sm:text-3xl font-extrabold text-forest">
-              Direct WhatsApp Pre-Order &amp; Takeaway
-            </h2>
-            <p class="text-sm text-ink-muted leading-relaxed">
-              Call or message us before you leave — we keep your order piping hot and ready for pickup at <strong>Near VR Mall, Magdalla</strong> ({RESTAURANT.parcelNote}). Free delivery available within 1 km nearby.
-            </p>
-          </div>
-          <div class="flex flex-col sm:flex-row md:flex-col gap-3 flex-shrink-0">
-            <a
-              href={RESTAURANT_WHATSAPP_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-7 py-3.5 rounded-full bg-forest text-cream-warm hover:bg-forest-deep font-headline font-bold text-xs uppercase tracking-wider text-center transition-colors"
-            >
-              Pre-Order on WhatsApp
-            </a>
-            <a
-              href={RESTAURANT_PHONE_LINK}
-              class="px-7 py-3 rounded-full border border-forest text-forest hover:bg-forest-tint font-headline font-bold text-xs uppercase tracking-wider text-center transition-colors"
-            >
-              Call {RESTAURANT.displayPhone}
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Option 2: Swiggy & Zomato -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="editorial-card p-6 sm:p-8 flex flex-col justify-between space-y-4">
-          <div class="flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-[#E23744] text-white flex items-center justify-center font-headline font-extrabold text-2xl shadow-sm">
-              Z
-            </div>
-            <div>
-              <h3 class="font-headline text-xl font-extrabold text-forest">Zomato</h3>
-              <p class="text-xs text-ink-muted">Search "Grill &amp; Chill, Magdalla, Surat" in the Zomato app</p>
-            </div>
-          </div>
-          <p class="text-sm text-ink-muted">
-            Order Thalis, Tandoori Leg, Reshmi Tikka, Paneer curries &amp; Matka Biryani delivered across Surat via Zomato.
-          </p>
-          <a href="/menu" class="text-xs font-bold text-forest hover:underline">
-            Preview Dishes &amp; Prices →
-          </a>
-        </div>
-
-        <div class="editorial-card p-6 sm:p-8 flex flex-col justify-between space-y-4">
-          <div class="flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-[#FC8019] text-white flex items-center justify-center font-headline font-extrabold text-2xl shadow-sm">
-              S
-            </div>
-            <div>
-              <h3 class="font-headline text-xl font-extrabold text-forest">Swiggy</h3>
-              <p class="text-xs text-ink-muted">Search "Grill &amp; Chill, Magdalla, Surat" in the Swiggy app</p>
-            </div>
-          </div>
-          <p class="text-sm text-ink-muted">
-            Late-evening &amp; lunch delivery straight to Magdalla, Dumas Road, Vesu &amp; Piplod via Swiggy.
-          </p>
-          <a href="/menu" class="text-xs font-bold text-forest hover:underline">
-            Preview Dishes &amp; Prices →
-          </a>
-        </div>
-      </div>
-
-      <p class="text-center text-xs text-ink-muted">
-        Open daily: {RESTAURANT.timings} &bull; FSSAI Lic. No.: {RESTAURANT.fssai}
-      </p>
-    </div>
-  </section>
-</Layout>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0;url=/order" />
+    <link rel="canonical" href="https://grillandchill.in/order" />
+    <title>Redirecting to Order Online | Grill &amp; Chill</title>
+    <script is:inline>window.location.replace('/order');</script>
+  </head>
+  <body>
+    <p>Redirecting to <a href="/order">Order Online</a>...</p>
+  </body>
+</html>

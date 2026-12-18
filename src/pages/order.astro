@@ -1,0 +1,201 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { RESTAURANT, RESTAURANT_PHONE_LINK, RESTAURANT_WHATSAPP_LINK } from '../data/site-config';
+import menuItems from '../data/menu.json';
+
+const swiggyFavoritesNames = [
+  'Non Veg. Thali',
+  'Veg. Panjabi Thali',
+  'Tandoori Leg (1 pc)',
+  'Reshmi Tikka (6 pcs)',
+  'Paneer Angara',
+  'Butter Chicken (Boneless)',
+];
+
+const swiggyFavorites = swiggyFavoritesNames
+  .map(name => menuItems.find(i => i.name === name))
+  .filter((i): i is (typeof menuItems)[number] => Boolean(i));
+---
+
+<Layout
+  title="Order Online on Swiggy & WhatsApp | Grill & Chill Surat"
+  activeTab="order"
+  description="Order Grill & Chill Surat directly on the Swiggy app for live-tracked doorstep delivery, or pre-order takeaway on WhatsApp at dine-in menu prices."
+>
+  <!-- Hero -->
+  <section class="bg-forest text-cream-warm py-12 md:py-16 px-5 md:px-10">
+    <div class="max-w-4xl mx-auto text-center space-y-5">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-bronze-light text-xs font-bold uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-[#FC8019]"></span>
+        Now Live on Swiggy &bull; Surat
+      </div>
+      <h1 class="font-headline text-3xl sm:text-5xl font-extrabold text-cream-warm leading-tight">
+        Order Online or Pre-Order Takeaway
+      </h1>
+      <p class="text-sm sm:text-base text-cream-warm/85 max-w-2xl mx-auto leading-relaxed">
+        Get fresh charcoal-grilled Tandoori Tikka, Punjabi curries, Thalis &amp; Matka Biryani delivered via the Swiggy app, or pre-order directly on WhatsApp for dine-in prices.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+        <a
+          href={RESTAURANT.swiggyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#FC8019] hover:bg-[#e57112] text-white font-headline font-bold text-sm tracking-wide shadow-lg transition-colors"
+        >
+          <img src="/assets/images/swiggy-icon-white.png" alt="Swiggy" class="w-5 h-5 object-contain flex-shrink-0" />
+          Order on Swiggy App →
+        </a>
+        <a
+          href={RESTAURANT_WHATSAPP_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full border border-cream-warm/35 text-cream-warm hover:bg-white/10 font-headline font-bold text-sm tracking-wide transition-colors"
+        >
+          Pre-Order on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Ordering Options -->
+  <section class="py-12 md:py-16 px-5 md:px-10 bg-cream">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+      <!-- Swiggy Card -->
+      <div class="editorial-card p-6 sm:p-8 flex flex-col justify-between border-2 border-[#FC8019]/30 bg-white">
+        <div class="space-y-5">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <img src="/assets/images/swiggy-icon-orange.png" alt="Swiggy Official Logo" class="w-14 h-14 object-contain flex-shrink-0" />
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#FC8019]">Online Delivery</p>
+                <h2 class="font-headline text-2xl font-extrabold text-forest">Order on Swiggy</h2>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-orange-50 text-[#FC8019] border border-[#FC8019]/25 text-[11px] font-bold whitespace-nowrap">
+              Live Now
+            </span>
+          </div>
+
+          <p class="text-sm text-ink-muted leading-relaxed">
+            Tap the button below to jump straight to <strong>Grill &amp; Chill</strong> in the Swiggy mobile app (or browser on laptop) for fast, live-tracked delivery.
+          </p>
+
+          <ul class="space-y-2.5 text-sm text-ink">
+            <li class="flex items-center gap-2.5">
+              <span class="text-[#FC8019] font-bold">✓</span>
+              <span>Live rider tracking across Magdalla, Dumas Rd, Vesu &amp; Piplod</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-[#FC8019] font-bold">✓</span>
+              <span>UPI, Cards, Cash on Delivery &amp; Swiggy offers</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-[#FC8019] font-bold">✓</span>
+              <span>Freshly cooked &amp; sealed after your order is confirmed</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pt-6 mt-6 border-t border-forest/10 space-y-2.5">
+          <a
+            href={RESTAURANT.swiggyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block w-full py-3.5 rounded-full bg-[#FC8019] hover:bg-[#e57112] text-white font-headline font-bold text-sm text-center transition-colors shadow-sm"
+          >
+            Open Grill &amp; Chill on Swiggy →
+          </a>
+          <p class="text-center text-[11px] text-ink-soft">
+            Opens Swiggy app automatically on supported smartphones
+          </p>
+        </div>
+      </div>
+
+      <!-- Direct WhatsApp Pre-Order / Takeaway Card -->
+      <div class="editorial-card p-6 sm:p-8 flex flex-col justify-between bg-white">
+        <div class="space-y-5">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-forest text-cream-warm flex items-center justify-center flex-shrink-0 shadow-sm">
+                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.458 5.704 1.459h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/></svg>
+              </div>
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-bronze">Direct &bull; Best Price</p>
+                <h2 class="font-headline text-2xl font-extrabold text-forest">WhatsApp Takeaway</h2>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-forest-tint text-forest text-[11px] font-bold whitespace-nowrap">
+              No Markup
+            </span>
+          </div>
+
+          <p class="text-sm text-ink-muted leading-relaxed">
+            Skip the queue and pay <strong>regular dine-in menu prices</strong>. Call or WhatsApp us and we'll have your order hot and ready at <strong>Near VR Mall, Magdalla</strong>.
+          </p>
+
+          <ul class="space-y-2.5 text-sm text-ink">
+            <li class="flex items-center gap-2.5">
+              <span class="text-forest font-bold">✓</span>
+              <span>Regular dine-in rates ({RESTAURANT.parcelNote})</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-forest font-bold">✓</span>
+              <span>Free local delivery within 1 km in Magdalla</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-forest font-bold">✓</span>
+              <span>Easy bulk &amp; family pre-orders ({RESTAURANT.timingsDisplay})</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pt-6 mt-6 border-t border-forest/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a
+            href={RESTAURANT_WHATSAPP_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="py-3.5 rounded-full bg-forest hover:bg-forest-deep text-cream-warm font-headline font-bold text-xs uppercase tracking-wider text-center transition-colors"
+          >
+            WhatsApp Order
+          </a>
+          <a
+            href={RESTAURANT_PHONE_LINK}
+            class="py-3.5 rounded-full border border-forest text-forest hover:bg-forest-tint font-headline font-bold text-xs uppercase tracking-wider text-center transition-colors"
+          >
+            Call {RESTAURANT.displayPhone}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popular Picks Preview -->
+    <div class="max-w-6xl mx-auto mt-10 editorial-card p-6 sm:p-8 bg-white">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-bronze">Customer Favorites</p>
+          <h3 class="font-headline text-2xl font-extrabold text-forest">Most Ordered Dishes</h3>
+        </div>
+        <a href="/menu" class="text-xs font-bold text-forest hover:underline">
+          View Full Menu →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2">
+        {swiggyFavorites.map(item => (
+          <div class="py-2.5 border-b border-forest/10 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class={`${item.isVeg ? 'veg-dot' : 'nonveg-dot'} scale-90 flex-shrink-0`}></span>
+              <span class="text-sm font-semibold text-ink truncate">{item.name}</span>
+              {item.isBestseller && <span class="text-bronze text-xs flex-shrink-0">★</span>}
+            </div>
+            <span class="font-headline font-bold text-sm text-forest whitespace-nowrap tabular-nums">{item.price}</span>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-center text-xs text-ink-soft mt-6">
+        Prices shown above are dine-in rates. Delivery app prices may vary. &bull; FSSAI Lic. No.: {RESTAURANT.fssai}
+      </p>
+    </div>
+  </section>
+</Layout>

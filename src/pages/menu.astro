@@ -34,7 +34,7 @@ const groupedSections = groups.map(g => {
 <Layout
   title="Complete Menu | Grill & Chill Surat"
   activeTab="menu"
-  description="Browse all 137 dishes from Grill & Chill Surat — Tandoor & Kebabs, Thalis, Chicken Gravy, Matka Biryani, Paneer & Veg Mains, Indo-Chinese & Roti."
+  description="Browse the complete menu from Grill & Chill Surat — Tandoor & Kebabs, Thalis, Chicken Gravy, Matka Biryani, Paneer & Veg Mains, Indo-Chinese & Roti."
 >
   <!-- Compact Forest Menu Header -->
   <section class="bg-forest text-cream-warm py-8 md:py-12 px-5 md:px-10">
@@ -43,7 +43,7 @@ const groupedSections = groups.map(g => {
         <p class="text-xs font-bold uppercase tracking-[0.2em] text-bronze-light mb-1.5">Dine-In &amp; Takeaway</p>
         <h1 class="font-headline text-3xl sm:text-5xl font-extrabold text-cream-warm">Our Complete Menu</h1>
         <p class="text-sm text-cream-warm/80 mt-2">
-          {menuItems.length} freshly cooked dishes &bull; {RESTAURANT.timings}
+          Freshly cooked to order &bull; {RESTAURANT.timings}
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-3 text-xs">
@@ -116,7 +116,7 @@ const groupedSections = groups.map(g => {
           class="group-tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-forest text-cream-warm whitespace-nowrap transition-colors"
           data-group="all"
         >
-          All ({menuItems.length})
+          All
         </button>
         {groupedSections.map(g => (
           <button
