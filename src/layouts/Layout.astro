@@ -1,10 +1,10 @@
 ---
 import '../styles/global.css';
-import { 
-  RESTAURANT, 
-  RESTAURANT_WHATSAPP_LINK, 
-  RESTAURANT_PHONE_LINK, 
-  RESTAURANT_EMAIL_LINK 
+import {
+  RESTAURANT,
+  RESTAURANT_WHATSAPP_LINK,
+  RESTAURANT_PHONE_LINK,
+  RESTAURANT_EMAIL_LINK,
 } from '../data/site-config';
 import WhatsAppWidget from '../components/WhatsAppWidget.astro';
 import FeedbackModal from '../components/FeedbackModal.astro';
@@ -18,25 +18,37 @@ interface Props {
   ogImage?: string;
 }
 
-const { 
-  title = "Grill & Chill | Best Punjabi Restaurant & Tandoor in Surat", 
-  description = "Experience the art of fire & spice at Grill & Chill Surat. Indulge in premium tandoor dishes, heritage recipes, slow-cooked tiffins, and bespoke catering.",
+const {
+  title = 'Grill & Chill | Authentic Punjabi, Tandoori & Chinese in Magdalla, Surat',
+  description = 'Freshly cooked Tandoori Tikka, Punjabi curries, Matka Biryani, Thalis, and Indo-Chinese in Magdalla, Dumas Road, Surat. Dine-in, takeaway, tiffin & catering.',
   activeTab = 'home',
-  ogImage = "https://grillandchill.in/assets/images/herosection.png"
+  ogImage = 'https://grillandchill.in/assets/images/logo-cream.png',
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://grillandchill.in");
+const canonicalURL = new URL(
+  Astro.url.pathname,
+  Astro.site || 'https://grillandchill.in'
+);
+
+const navItems = [
+  { key: 'home', label: 'Home', href: '/' },
+  { key: 'menu', label: 'Menu', href: '/menu' },
+  { key: 'catering', label: 'Catering', href: '/catering' },
+  { key: 'tiffin', label: 'Tiffin', href: '/tiffin' },
+  { key: 'zomato', label: 'Order Online', href: '/zomato' },
+];
 ---
 
 <!DOCTYPE html>
-<html class="dark scroll-smooth" lang="en">
+<html class="scroll-smooth" lang="en">
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="keywords" content="Grill and Chill Surat, restaurant in Surat, tandoor Surat, corporate tiffin Surat, best food in Surat, catering services Surat, non veg restaurant Surat" />
+  <meta name="keywords" content="Grill and Chill Surat, Magdalla restaurant, tandoori tikka Surat, punjabi restaurant near VR Mall Surat, matka biryani Surat, tiffin service Magdalla, catering Surat" />
   <meta name="author" content="Grill & Chill" />
+  <meta name="theme-color" content="#1C4130" />
   <link rel="canonical" href={canonicalURL.href} />
 
   <!-- Open Graph / Facebook -->
@@ -53,25 +65,26 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://grilland
   <meta property="twitter:title" content={title} />
   <meta property="twitter:description" content={description} />
   <meta property="twitter:image" content={ogImage} />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700;800;900&family=Manrope:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Work+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
-  
+
   <script type="application/ld+json" is:inline>
   {
     "@context": "https://schema.org",
     "@type": "Restaurant",
     "name": "Grill & Chill",
-    "image": "https://grillandchill.in/assets/images/herosection.png",
+    "image": "https://grillandchill.in/assets/images/favicon.png",
     "url": "https://grillandchill.in",
     "telephone": "+918980356776",
     "priceRange": "$$",
     "menu": "https://grillandchill.in/menu",
-    "servesCuisine": ["Punjabi", "Indian", "Tandoori", "Chinese"],
+    "servesCuisine": ["Punjabi", "Tandoori", "Indian", "Indo-Chinese"],
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Besides dumas resort, near V R mall circle, new magdalla road, Magdalla",
+      "streetAddress": "Grill & Chill, Near VR Mall, Magdalla, Dumas Road",
       "addressLocality": "Surat",
       "addressRegion": "Gujarat",
       "postalCode": "395007",
@@ -82,20 +95,20 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://grilland
       "latitude": 21.146208,
       "longitude": 72.759325
     },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday"
-      ],
-      "opens": "11:00",
-      "closes": "23:00"
-    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "11:00",
+        "closes": "16:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "18:00",
+        "closes": "23:00"
+      }
+    ],
     "sameAs": [
       "https://www.instagram.com/grill.and.chill_/"
     ]
@@ -103,456 +116,325 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://grilland
   </script>
 </head>
 
-<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary overflow-x-hidden relative">
-  <!-- Custom Cursor Elements -->
-  <div id="custom-cursor" class="hidden lg:block"></div>
-  <div id="custom-cursor-dot" class="hidden lg:block"></div>
-
-  <!-- Background Morphing Blobs -->
-  <div class="morphing-blob-container">
-    <div class="morphing-blob top-0 left-[-10%]"></div>
-    <div class="morphing-blob-2 top-[35%] right-[-15%]"></div>
-    <div class="morphing-blob-3 bottom-[5%] left-[-5%]"></div>
-  </div>
-
-
-
-  <!-- TopAppBar -->
-  <header class="fixed top-0 w-full z-50 bg-[#310002]/70 backdrop-blur-xl shadow-2xl shadow-[#290003]/40">
-    <div class="bg-[#200001] border-b border-primary/20 py-2 px-4 md:px-12 flex justify-between items-center text-[10px] md:text-xs font-label tracking-[0.2em] text-secondary-fixed/90 uppercase overflow-x-auto no-scrollbar gap-4">
-      <div class="flex items-center gap-4 md:gap-6 flex-shrink-0">
-        <div class="flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-[14px] text-primary">location_on</span>
-          <span>{RESTAURANT.location}</span>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
-          <span data-restaurant-text="timings">{RESTAURANT.timingsDisplay}</span>
-          <span class="live-status inline-flex items-center gap-1.5 ml-2 font-headline text-[9px] md:text-[10px] tracking-wider font-extrabold uppercase text-on-surface-variant/60 align-middle">
-            <span class="relative flex h-2 w-2">
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-neutral-500"></span>
-            </span>
-            Checking...
-          </span>
-        </div>
+<body class="bg-cream text-ink font-body selection:bg-forest selection:text-cream-warm overflow-x-hidden">
+  <!-- Fixed Header -->
+  <header class="fixed top-0 inset-x-0 z-50">
+    <!-- Desktop Slim Info Strip (28px height) -->
+    <div class="hidden sm:flex h-7 bg-forest text-cream-warm text-[11px] px-4 md:px-10 items-center justify-between border-b border-white/10">
+      <div class="flex items-center gap-4">
+        <span class="live-status inline-flex items-center gap-1.5 font-semibold text-cream-warm">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Checking status...
+        </span>
+        <span class="text-cream-warm/40">|</span>
+        <span class="text-cream-warm/90">{RESTAURANT.timingsDisplay} (Daily)</span>
       </div>
-      <div class="flex items-center gap-4 md:gap-6 flex-shrink-0">
-        <a class="flex items-center gap-1.5 hover:text-secondary-fixed transition-colors" href={RESTAURANT_PHONE_LINK}>
-          <span class="material-symbols-outlined text-[14px] text-primary">call</span>
-          <span>{RESTAURANT.displayPhone}</span>
+      <div class="flex items-center gap-4">
+        <a href={RESTAURANT.mapsLink} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center gap-1 text-cream-warm/90">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Near VR Mall, Magdalla
         </a>
-        <a class="flex items-center gap-1.5 hover:text-green-400 transition-colors" href={RESTAURANT_WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
-          <span class="material-symbols-outlined text-[14px] text-green-500">chat</span>
-          <span>WhatsApp</span>
+        <span class="text-cream-warm/40">|</span>
+        <a href={RESTAURANT_PHONE_LINK} class="hover:text-white transition-colors inline-flex items-center gap-1 font-semibold">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          {RESTAURANT.displayPhone}
         </a>
       </div>
     </div>
-    <nav class="flex justify-between items-center px-4 md:px-12 w-full max-w-none py-3 gap-2">
-      <a href="/" class="flex items-center gap-3 font-headline flex-shrink-0 group">
-        <img src="/assets/images/favicon.png" alt="Grill &amp; Chill Logo" class="w-10 h-10 object-contain group-hover:scale-105 transition-transform" />
-        <span class="text-xl md:text-2xl font-bold tracking-tighter text-[#FFB3AC]">GRILL &amp; CHILL</span>
+
+    <!-- Main Navbar (64px height) -->
+    <nav class="h-16 bg-cream/95 backdrop-blur-md border-b border-forest/12 px-4 md:px-10 flex items-center justify-between gap-4 shadow-sm">
+      <a href="/" class="flex items-center gap-2.5 flex-shrink-0 group" aria-label="Grill & Chill Home">
+        <img src="/assets/images/logo-forest.png" alt="Grill & Chill" class="h-9 md:h-10 w-auto object-contain transition-transform group-hover:scale-[1.03]" />
       </a>
-      <!-- Desktop Navigation -->
-      <div class="hidden md:flex items-center gap-8">
-        <a class={`hover:text-[#FFB3AC] transition-colors font-headline font-bold text-sm tracking-widest uppercase ${activeTab === 'home' ? 'active-nav-link' : 'text-[#FFB3AC]/80'}`} href="/">Home</a>
-        <a class={`hover:text-[#FFB3AC] transition-colors font-headline font-bold text-sm tracking-widest uppercase ${activeTab === 'menu' ? 'active-nav-link' : 'text-[#FFB3AC]/80'}`} href="/menu">menu</a>
-        <a class={`hover:text-[#FFB3AC] transition-colors font-headline font-bold text-sm tracking-widest uppercase ${activeTab === 'catering' ? 'active-nav-link' : 'text-[#FFB3AC]/80'}`} href="/catering">catering</a>
-        <a class={`hover:text-[#FFB3AC] transition-colors font-headline font-bold text-sm tracking-widest uppercase ${activeTab === 'tiffin' ? 'active-nav-link' : 'text-[#FFB3AC]/80'}`} href="/tiffin">tiffin</a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex items-center gap-7">
+        {navItems.map(item => (
+          <a
+            href={item.href}
+            class={`text-sm font-semibold tracking-wide transition-colors ${
+              activeTab === item.key
+                ? 'text-forest border-b-2 border-forest pb-0.5 font-bold'
+                : 'text-ink-muted hover:text-forest'
+            }`}
+          >
+            {item.label}
+          </a>
+        ))}
       </div>
-      <div class="flex items-center gap-3">
-        <a href="/zomato" class={`px-3 py-1.5 md:px-6 md:py-2.5 rounded-lg font-headline text-[10px] md:text-xs tracking-widest uppercase active:scale-90 transition-transform hover:shadow-lg hover:shadow-primary/20 font-bold scale-100 whitespace-nowrap ${activeTab === 'zomato' ? 'bg-[#FFB3AC] text-[#680008]' : 'bg-secondary-fixed text-on-secondary-fixed'}`}>order on zomato</a>
-        <button id="mobile-menu-btn" class="md:hidden text-[#FFB3AC] hover:text-white transition-colors focus:outline-none flex items-center justify-center" aria-label="Toggle Menu">
-          <span class="material-symbols-outlined text-3xl">menu</span>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2.5">
+        <a
+          href="/menu"
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-forest/20 text-forest hover:bg-forest-tint text-xs font-bold tracking-wide transition-colors"
+        >
+          View Menu
+        </a>
+        <a
+          href={RESTAURANT_WHATSAPP_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-forest text-cream-warm hover:bg-forest-deep text-xs font-bold tracking-wide transition-colors shadow-sm whitespace-nowrap"
+        >
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.458 5.704 1.459h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/></svg>
+          WhatsApp Order
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          class="md:hidden w-11 h-11 rounded-xl border border-forest/15 bg-white text-forest flex items-center justify-center hover:bg-forest-tint transition-colors"
+          aria-label="Open Navigation Menu"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
       </div>
     </nav>
-    <!-- Top-Docked Scroll Progress Bar -->
-    <div class="absolute bottom-0 left-0 w-full h-[3px] bg-primary/10 overflow-hidden">
-      <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-primary to-secondary transition-all duration-100 ease-out"></div>
-    </div>
   </header>
-  
-  <!-- Mobile Navigation Drawer -->
-  <div id="mobile-menu-overlay" class="fixed inset-0 z-50 bg-[#200001]/95 backdrop-blur-2xl flex flex-col justify-center items-center gap-8 transition-all duration-300 transform translate-x-full md:hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
-    <button id="mobile-menu-close-btn" class="absolute top-6 right-6 text-[#FFB3AC] hover:text-white focus:outline-none" aria-label="Close Menu">
-      <span class="material-symbols-outlined text-3xl">close</span>
-    </button>
-    <div class="flex flex-col items-center gap-2 mb-4">
-      <img src="/assets/images/favicon.png" alt="Grill &amp; Chill Logo" class="w-24 h-24 object-contain" />
-      <span class="text-2xl font-black text-[#FFB3AC] tracking-widest font-headline">GRILL &amp; CHILL</span>
+
+  <!-- Mobile Slide-Over Navigation Drawer -->
+  <div
+    id="mobile-menu-overlay"
+    class="fixed inset-0 z-50 bg-forest text-cream-warm flex flex-col justify-between p-6 transition-transform duration-300 translate-x-full md:hidden"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile Navigation"
+  >
+    <div class="flex items-center justify-between">
+      <img src="/assets/images/logo-cream.png" alt="Grill & Chill" class="h-10 w-auto object-contain" />
+      <button
+        id="mobile-menu-close-btn"
+        class="w-11 h-11 rounded-xl border border-white/20 text-cream-warm flex items-center justify-center hover:bg-white/10"
+        aria-label="Close Navigation Menu"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
-    <a class={`hover:text-white transition-colors font-headline font-bold text-2xl tracking-widest uppercase ${activeTab === 'home' ? 'active-nav-link' : 'text-[#FFB3AC]'}`} href="/">Home</a>
-    <a class={`hover:text-white transition-colors font-headline font-bold text-2xl tracking-widest uppercase ${activeTab === 'menu' ? 'active-nav-link' : 'text-[#FFB3AC]'}`} href="/menu">Menu</a>
-    <a class={`hover:text-white transition-colors font-headline font-bold text-2xl tracking-widest uppercase ${activeTab === 'catering' ? 'active-nav-link' : 'text-[#FFB3AC]'}`} href="/catering">Catering</a>
-    <a class={`hover:text-white transition-colors font-headline font-bold text-2xl tracking-widest uppercase ${activeTab === 'tiffin' ? 'active-nav-link' : 'text-[#FFB3AC]'}`} href="/tiffin">Tiffin</a>
-    <a href="/zomato" class="mt-4 px-8 py-3 rounded-lg font-headline text-sm tracking-widest uppercase bg-secondary-fixed text-on-secondary-fixed font-bold">Order on Zomato</a>
+
+    <div class="flex flex-col gap-2 my-auto py-6">
+      {navItems.map(item => (
+        <a
+          href={item.href}
+          class={`py-3.5 px-4 rounded-xl font-headline text-2xl font-bold transition-colors flex items-center justify-between ${
+            activeTab === item.key
+              ? 'bg-cream-warm text-forest'
+              : 'text-cream-warm hover:bg-white/10'
+          }`}
+        >
+          <span>{item.label}</span>
+          <svg class="w-5 h-5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      ))}
+    </div>
+
+    <div class="border-t border-white/15 pt-5 space-y-3 text-sm">
+      <p class="text-cream-warm/80 text-xs">{RESTAURANT.timings}</p>
+      <p class="text-cream-warm/80 text-xs">{RESTAURANT.shortAddress}</p>
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <a href={RESTAURANT_PHONE_LINK} class="py-3 rounded-xl bg-white/10 border border-white/20 text-center font-bold text-xs">
+          Call +91 89803 56776
+        </a>
+        <a href={RESTAURANT_WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" class="py-3 rounded-xl bg-cream-warm text-forest text-center font-bold text-xs">
+          WhatsApp Order
+        </a>
+      </div>
+    </div>
   </div>
 
-  <!-- Main Content Slot -->
-  <main class="pt-24 md:pt-20">
+  <!-- Main Content -->
+  <main class="pt-16 sm:pt-[92px] pb-16 md:pb-0">
     <slot />
   </main>
 
   <!-- Footer -->
-  <footer class="bg-[#2a0506] pt-24 pb-12 px-6 md:px-12 font-body overflow-hidden relative">
-    <div class="absolute top-0 right-0 opacity-5 pointer-events-none translate-x-1/4 -translate-y-1/4">
-      <span class="material-symbols-outlined text-[400px]">restaurant_menu</span>
-    </div>
+  <footer class="bg-forest-deep text-cream-warm pt-14 pb-24 md:pb-12 px-5 md:px-10 border-t border-white/10">
     <div class="max-w-7xl mx-auto">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 pb-16">
-        <!-- Column 1: About & Contact -->
-        <div class="md:col-span-5 space-y-8">
-          <div class="flex items-center gap-4 mb-4">
-            <img src="/assets/images/favicon.png" alt="Grill &amp; Chill Logo" class="w-16 h-16 object-contain" />
-            <div>
-              <div class="text-3xl font-extrabold text-secondary-fixed font-headline tracking-tighter uppercase leading-none">{RESTAURANT.name.toUpperCase()}</div>
-              <div class="text-[10px] text-primary tracking-[0.25em] uppercase font-label mt-1">{RESTAURANT.est}</div>
-            </div>
-          </div>
-          <p class="text-on-surface-variant text-lg leading-relaxed max-w-md italic">
-            An editorial culinary journey born from fire. We honor heritage recipes with a modern edge, serving
-            late-night cravings in the heart of Adajan.
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand & Summary -->
+        <div class="md:col-span-5 space-y-5">
+          <img src="/assets/images/logo-cream.png" alt="Grill & Chill" class="h-14 w-auto object-contain" />
+          <p class="text-xs uppercase tracking-[0.22em] text-bronze-light font-semibold">
+            {RESTAURANT.tagline} &bull; {RESTAURANT.est}
           </p>
-          <div class="space-y-4">
-            <div class="flex items-start gap-3">
-              <span class="material-symbols-outlined text-secondary-fixed mt-1">location_on</span>
-              <span class="text-on-surface-variant">{RESTAURANT.address}</span>
+          <p class="text-sm text-cream-warm/80 leading-relaxed max-w-md">
+            Freshly prepared charcoal-grilled Tandoor &amp; Kebabs, rich Punjabi curries, slow-cooked Matka Biryani, and Indo-Chinese — served daily in Magdalla, Surat.
+          </p>
+          <div class="space-y-2.5 text-sm text-cream-warm/85 pt-1">
+            <div class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-bronze-light mt-1 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>{RESTAURANT.address}</span>
             </div>
-            <div class="flex items-center gap-3">
-              <span class="material-symbols-outlined text-secondary-fixed">call</span>
-              <a class="text-on-surface hover:text-secondary-fixed transition-colors font-semibold" href={RESTAURANT_PHONE_LINK}>{RESTAURANT.displayPhone}</a>
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-bronze-light flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>{RESTAURANT.timings}</span>
             </div>
-            <div class="flex items-center gap-3">
-              <span class="material-symbols-outlined text-secondary-fixed">schedule</span>
-              <span class="text-on-surface-variant">{RESTAURANT.timingsDisplay}</span>
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-bronze-light flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href={RESTAURANT_PHONE_LINK} class="hover:text-white font-semibold">{RESTAURANT.displayPhone}</a>
+              <span class="text-cream-warm/40">&bull;</span>
+              <a href={RESTAURANT_EMAIL_LINK} class="hover:text-white text-xs text-cream-warm/80">{RESTAURANT.email}</a>
             </div>
           </div>
         </div>
-        <!-- Column 2: Sitemap -->
-        <div class="md:col-span-3 md:pl-12">
-          <h4 class="font-headline text-secondary-fixed font-bold uppercase tracking-[0.2em] text-sm mb-8 relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-8 after:h-0.5 after:bg-secondary-fixed">Sitemap</h4>
-          <ul class="space-y-4">
-            <li><a class="text-on-surface-variant hover:text-secondary-fixed transition-colors uppercase text-xs tracking-widest font-label" href="/">Home</a></li>
-            <li><a class="text-on-surface-variant hover:text-secondary-fixed transition-colors uppercase text-xs tracking-widest font-label" href="/menu">The Menu</a></li>
-            <li><a class="text-on-surface-variant hover:text-secondary-fixed transition-colors uppercase text-xs tracking-widest font-label" href="/catering">Catering</a></li>
-            <li><a class="text-on-surface-variant hover:text-secondary-fixed transition-colors uppercase text-xs tracking-widest font-label" href="/tiffin">Tiffin Service</a></li>
-            <li><a class="text-on-surface-variant hover:text-secondary-fixed transition-colors uppercase text-xs tracking-widest font-label" href="/#contact">Contact Us</a></li>
+
+        <!-- Explore Links -->
+        <div class="md:col-span-3 md:pl-6">
+          <h4 class="font-headline text-sm font-bold uppercase tracking-[0.18em] text-bronze-light mb-5">Explore</h4>
+          <ul class="space-y-3 text-sm">
+            {navItems.map(item => (
+              <li>
+                <a href={item.href} class="text-cream-warm/80 hover:text-white transition-colors">{item.label}</a>
+              </li>
+            ))}
+            <li>
+              <a href="/#contact" class="text-cream-warm/80 hover:text-white transition-colors">Directions &amp; Hours</a>
+            </li>
           </ul>
         </div>
-        <!-- Column 3: Socials -->
-        <div class="md:col-span-4 md:pl-12">
-          <h4 class="font-headline text-secondary-fixed font-bold uppercase tracking-[0.2em] text-sm mb-8 relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-8 after:h-0.5 after:bg-secondary-fixed">Follow The Flame</h4>
-          <div class="flex flex-col gap-6">
-            <div class="flex gap-4">
-              <a class="w-12 h-12 rounded-full border border-secondary-fixed/20 flex items-center justify-center text-secondary-fixed hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-all duration-300" href={RESTAURANT.instagram} target="_blank" rel="noopener noreferrer">
-                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.791-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.209-1.791 4-4 4zm6.406-11.845c.796 0 1.441.645 1.441 1.44s-.645 1.44-1.441 1.44c-.795 0-1.439-.645-1.439-1.44s.644-1.44 1.439-1.44z"></path>
-                </svg>
-                <span class="sr-only">Instagram</span>
-              </a>
-              <span class="w-12 h-12 rounded-full border border-secondary-fixed/20 flex items-center justify-center text-secondary-fixed opacity-40 cursor-not-allowed" aria-disabled="true" title="Coming soon">
-                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
-                </svg>
-                <span class="sr-only">Coming soon</span>
-              </span>
-            </div>
-            <div class="p-6 bg-[#310002] border border-secondary-fixed/10 rounded-lg">
-              <p class="text-secondary-fixed text-xs font-headline uppercase tracking-[0.25em] mb-2">Heritage Promise</p>
-              <p class="text-on-surface-variant text-sm italic">"Where fire meets heritage, excellence is born."</p>
-            </div>
+
+        <!-- Connect & Review -->
+        <div class="md:col-span-4 space-y-5">
+          <h4 class="font-headline text-sm font-bold uppercase tracking-[0.18em] text-bronze-light">Order &amp; Connect</h4>
+          <div class="flex flex-wrap gap-3">
+            <a
+              href={RESTAURANT_WHATSAPP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cream-warm text-forest font-bold text-xs hover:bg-white transition-colors"
+            >
+              WhatsApp Pre-Order
+            </a>
+            <a
+              href={RESTAURANT.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/20 text-cream-warm font-semibold text-xs hover:bg-white/10 transition-colors"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              {RESTAURANT.instagramHandle}
+            </a>
           </div>
+
+          <a
+            href={RESTAURANT.googleReviewLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block p-4 rounded-2xl bg-white/5 border border-white/15 hover:bg-white/10 transition-colors"
+          >
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold text-bronze-light uppercase tracking-wider">Love Our Food?</p>
+                <p class="text-sm font-semibold text-cream-warm mt-0.5">Leave us a Google Review ★</p>
+              </div>
+              <svg class="w-5 h-5 text-bronze-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </div>
+          </a>
         </div>
       </div>
-      <!-- Copyright Line -->
-      <div class="border-t border-secondary-fixed/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center">
-        <p class="text-on-surface-variant/60 text-sm font-label tracking-widest uppercase">
-          © 2026 Grill &amp; Chill. All rights reserved.
-        </p>
-        <div class="flex gap-8 text-[10px] tracking-[0.3em] uppercase text-on-surface-variant/40">
-          <span class="hover:text-secondary-fixed transition-colors opacity-40 cursor-not-allowed" aria-disabled="true">Privacy</span>
-          <span class="hover:text-secondary-fixed transition-colors opacity-40 cursor-not-allowed" aria-disabled="true">Terms</span>
-          <span class="hover:text-secondary-fixed transition-colors opacity-40 cursor-not-allowed" aria-disabled="true">Safety</span>
-        </div>
+
+      <!-- Bottom Meta Line -->
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-cream-warm/65 text-center sm:text-left">
+        <p>© 2026 Grill &amp; Chill, Surat. All rights reserved.</p>
+        <p>{RESTAURANT.parcelNote} &bull; FSSAI Lic. No.: {RESTAURANT.fssai}</p>
       </div>
     </div>
   </footer>
+
+  <!-- Smartphone Sticky Bottom Action Bar -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 h-14 bg-white/95 backdrop-blur-md border-t border-forest/15 grid grid-cols-4 text-[11px] font-bold text-forest shadow-[0_-4px_20px_rgba(28,65,48,0.08)]">
+    <a href="/menu" class={`flex flex-col items-center justify-center gap-0.5 ${activeTab === 'menu' ? 'text-forest bg-forest-tint/70' : 'text-ink-muted'}`}>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Menu</span>
+    </a>
+    <a href={RESTAURANT_PHONE_LINK} class="flex flex-col items-center justify-center gap-0.5 text-ink-muted">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>Call</span>
+    </a>
+    <a href={RESTAURANT_WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-0.5 bg-forest text-cream-warm">
+      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.458 5.704 1.459h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a href={RESTAURANT.mapsLink} target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-0.5 text-ink-muted">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>Map</span>
+    </a>
+  </div>
+
   <WhatsAppWidget />
   <FeedbackModal />
   {(activeTab === 'catering' || activeTab === 'tiffin') && <BookingModal />}
   <BackToTop />
 
-  <!-- Core Client side Scripts -->
   <script>
-    // Mobile Navigation Menu Logic
     function initMobileMenu() {
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
       const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
       const mobileMenuCloseBtn = document.getElementById('mobile-menu-close-btn');
-
       if (!mobileMenuBtn || !mobileMenuOverlay) return;
 
-      mobileMenuBtn.setAttribute('aria-haspopup', 'dialog');
-      mobileMenuBtn.setAttribute('aria-controls', 'mobile-menu-overlay');
-      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      let previousActive: HTMLElement | null = null;
 
-      let previousActiveElement: HTMLElement | null = null;
-
-      function openMobileMenu() {
-        previousActiveElement = document.activeElement as HTMLElement;
+      function openMenu() {
+        previousActive = document.activeElement as HTMLElement;
         mobileMenuOverlay.classList.remove('translate-x-full');
         mobileMenuOverlay.classList.add('translate-x-0');
         document.body.classList.add('overflow-hidden');
-
-        mobileMenuBtn.setAttribute('aria-expanded', 'true');
         mobileMenuOverlay.setAttribute('aria-hidden', 'false');
-
-        setTimeout(() => {
-          if (mobileMenuCloseBtn) {
-            mobileMenuCloseBtn.focus();
-          }
-        }, 100);
+        setTimeout(() => mobileMenuCloseBtn?.focus(), 80);
       }
 
-      function closeMobileMenu() {
+      function closeMenu() {
         mobileMenuOverlay.classList.remove('translate-x-0');
         mobileMenuOverlay.classList.add('translate-x-full');
         document.body.classList.remove('overflow-hidden');
-
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
         mobileMenuOverlay.setAttribute('aria-hidden', 'true');
-
-        if (previousActiveElement) {
-          previousActiveElement.focus();
-        } else {
-          mobileMenuBtn.focus();
-        }
+        previousActive?.focus();
       }
 
-      mobileMenuBtn.addEventListener('click', openMobileMenu);
-
-      if (mobileMenuCloseBtn) {
-        mobileMenuCloseBtn.addEventListener('click', closeMobileMenu);
-      }
-
-      const overlayLinks = mobileMenuOverlay.querySelectorAll('a');
-      overlayLinks.forEach(link => {
-        link.addEventListener('click', closeMobileMenu);
-      });
-
+      mobileMenuBtn.addEventListener('click', openMenu);
+      mobileMenuCloseBtn?.addEventListener('click', closeMenu);
+      mobileMenuOverlay.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
       mobileMenuOverlay.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          closeMobileMenu();
-        } else if (e.key === 'Tab') {
-          const focusables = mobileMenuOverlay.querySelectorAll('a, button');
-          if (focusables.length === 0) return;
-          const first = focusables[0] as HTMLElement;
-          const last = focusables[focusables.length - 1] as HTMLElement;
-
-          if (e.shiftKey) {
-            if (document.activeElement === first) {
-              last.focus();
-              e.preventDefault();
-            }
-          } else {
-            if (document.activeElement === last) {
-              first.focus();
-              e.preventDefault();
-            }
-          }
-        }
-      });
-
-      mobileMenuOverlay.addEventListener('click', (e) => {
-        if (e.target === mobileMenuOverlay) {
-          closeMobileMenu();
-        }
+        if (e.key === 'Escape') closeMenu();
       });
     }
 
-    // Live status checking logic
     function setupLiveStatusIndicator() {
-      const liveStatus = document.querySelector('.live-status');
-      if (!liveStatus) return;
-
-      const openHour = 11;
-      const closeHour = 23;
-
       function checkStatus() {
-        let now;
+        let now: Date;
         try {
-          const istString = new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" });
-          now = new Date(istString);
-        } catch (e) {
+          now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+        } catch {
           now = new Date();
         }
+        const mins = now.getHours() * 60 + now.getMinutes();
+        const isOpen = (mins >= 11 * 60 && mins < 16 * 60) || (mins >= 18 * 60 && mins < 23 * 60);
+        const isBreak = mins >= 16 * 60 && mins < 18 * 60;
 
-        const currentHour = now.getHours();
-        const isOpen = currentHour >= openHour && currentHour < closeHour;
-
-        if (isOpen) {
-          liveStatus.className = 'live-status inline-flex items-center gap-1.5 ml-2 font-headline text-[9px] md:text-[10px] tracking-wider font-extrabold uppercase text-green-400 align-middle';
-          liveStatus.innerHTML = `
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-            </span>
-            Open Now
-          `;
-        } else {
-          liveStatus.className = 'live-status inline-flex items-center gap-1.5 ml-2 font-headline text-[9px] md:text-[10px] tracking-wider font-extrabold uppercase text-on-surface-variant/60 align-middle';
-          liveStatus.innerHTML = `
-            <span class="relative flex h-2 w-2">
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-neutral-500"></span>
-            </span>
-            Closed
-          `;
-        }
+        document.querySelectorAll('.live-status').forEach(el => {
+          if (isOpen) {
+            el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Open Now</span>`;
+          } else if (isBreak) {
+            el.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Break • Opens 6 PM</span>`;
+          } else {
+            el.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span><span>Closed • Opens 11 AM</span>`;
+          }
+        });
       }
 
       checkStatus();
       setInterval(checkStatus, 30000);
     }
 
-
-
-    function setupCustomCursor() {
-      const cursor = document.getElementById('custom-cursor');
-      const cursorDot = document.getElementById('custom-cursor-dot');
-      if (!cursor || !cursorDot) return;
-
-      let mouse = { x: -100, y: -100 };
-      let pos = { x: -100, y: -100 };
-      let speed = 0;
-      let angle = 0;
-
-      window.addEventListener('mousemove', (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-      });
-
-      function updateCursor() {
-        const dx = mouse.x - pos.x;
-        const dy = mouse.y - pos.y;
-        pos.x += dx * 0.15;
-        pos.y += dy * 0.15;
-
-        const dist = Math.hypot(dx, dy);
-        speed = Math.min(dist * 0.08, 6); // clamp speed
-        angle = Math.atan2(dy, dx) * (180 / Math.PI);
-
-        cursorDot.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0)`;
-
-        // Rotate and stretch outline based on speed
-        const scaleX = 1 + speed * 0.08;
-        const scaleY = 1 - speed * 0.04;
-        cursor.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) rotate(${angle}deg) scale(${scaleX}, ${scaleY})`;
-
-        requestAnimationFrame(updateCursor);
-      }
-      requestAnimationFrame(updateCursor);
-
-      // Set hover event listeners
-      function updateHoverables() {
-        const hoverables = document.querySelectorAll('a, button, [role="button"], .cuisine-card, .menu-card, .tilt-card');
-        hoverables.forEach(item => {
-          // Remove old listeners to avoid stacking
-          item.removeEventListener('mouseenter', onMouseEnter);
-          item.removeEventListener('mouseleave', onMouseLeave);
-          item.addEventListener('mouseenter', onMouseEnter);
-          item.addEventListener('mouseleave', onMouseLeave);
-        });
-      }
-
-      function onMouseEnter() {
-        cursor.classList.add('cursor-hover');
-        cursorDot.classList.add('cursor-dot-hover');
-      }
-
-      function onMouseLeave() {
-        cursor.classList.remove('cursor-hover');
-        cursorDot.classList.remove('cursor-dot-hover');
-      }
-
-      updateHoverables();
-      // Watch DOM changes to bind new elements (for modals, menu filter etc.)
-      const observer = new MutationObserver(updateHoverables);
-      observer.observe(document.body, { childList: true, subtree: true });
-    }
-
-    function setupGlassSpotlights() {
-      const glassCards = document.querySelectorAll('.glass-card-spotlight');
-      glassCards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = (e as MouseEvent).clientX - rect.left;
-          const y = (e as MouseEvent).clientY - rect.top;
-          (card as HTMLElement).style.setProperty('--mouse-x', `${x}px`);
-          (card as HTMLElement).style.setProperty('--mouse-y', `${y}px`);
-        });
-      });
-    }
-
-    function setupTiltCards() {
-      const tiltCards = document.querySelectorAll('.tilt-card');
-      tiltCards.forEach(card => {
-        const inner = card.querySelector('.tilt-inner') as HTMLElement;
-        if (!inner) return;
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = (e as MouseEvent).clientX - rect.left;
-          const y = (e as MouseEvent).clientY - rect.top;
-          
-          const centerX = rect.width / 2;
-          const centerY = rect.height / 2;
-          
-          // Calculate rotation angles (-15deg to +15deg)
-          const rotateX = ((y - centerY) / centerY) * -15;
-          const rotateY = ((x - centerX) / centerX) * 15;
-          
-          inner.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-        });
-        
-        card.addEventListener('mouseleave', () => {
-          inner.style.transform = 'rotateX(0deg) rotateY(0deg)';
-          inner.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)';
-        });
-        
-        card.addEventListener('mouseenter', () => {
-          inner.style.transition = 'none';
-        });
-      });
-    }
-    function setupScrollProgress() {
-      const progressBar = document.getElementById('scroll-progress-bar') as HTMLElement | null;
-      if (!progressBar) return;
-
-      function updateScrollProgress() {
-        const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-        if (scrollHeight <= 0) return;
-        const scrollPercent = (window.scrollY / scrollHeight) * 100;
-        progressBar.style.width = `${scrollPercent}%`;
-      }
-
-      window.addEventListener('scroll', updateScrollProgress, { passive: true });
-      updateScrollProgress();
-    }
-
-
-
-
-    // Run on load and on page transition swap (Astro view transitions support)
-    function initAll() {
+    function initLayoutScripts() {
       initMobileMenu();
       setupLiveStatusIndicator();
-      setupCustomCursor();
-      setupGlassSpotlights();
-      setupTiltCards();
-      setupScrollProgress();
     }
 
-    document.addEventListener('DOMContentLoaded', initAll);
-    document.addEventListener('astro:after-swap', initAll);
+    document.addEventListener('DOMContentLoaded', initLayoutScripts);
+    document.addEventListener('astro:after-swap', initLayoutScripts);
   </script>
 </body>
 </html>

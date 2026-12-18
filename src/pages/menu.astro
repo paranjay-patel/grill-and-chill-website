@@ -1,261 +1,368 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { RESTAURANT } from '../data/site-config';
+import { RESTAURANT, RESTAURANT_WHATSAPP_LINK } from '../data/site-config';
 import menuItems from '../data/menu.json';
 
-// Grouping menu items by category and subcategory for structural rendering
-const categoriesList = [
-  { id: 'chinese', name: 'Chinese' },
-  { id: 'punjabi', name: 'Punjabi' },
-  { id: 'chicken', name: 'Chicken' },
-  { id: 'table-essentials', name: 'Table Essentials' }
+const groups = [
+  { id: 'thalis-rolls', name: 'Thalis & Rolls' },
+  { id: 'tandoor-starters', name: 'Tandoor & Starters' },
+  { id: 'chicken-matka', name: 'Chicken Gravy & Matka' },
+  { id: 'punjabi-veg', name: 'Paneer & Veg Mains' },
+  { id: 'chinese', name: 'Indo-Chinese' },
+  { id: 'breads-rice-sides', name: 'Roti, Rice & Sides' },
 ];
 
-// Helper to filter items for a category
-function getSubcategories(categoryId) {
-  const items = menuItems.filter(item => item.category === categoryId);
-  const subs = [...new Set(items.map(item => item.subcategory))];
-  return subs.map(sub => ({
-    name: sub,
-    items: items.filter(item => item.subcategory === sub)
+const groupedSections = groups.map(g => {
+  const gItems = menuItems.filter(i => i.group === g.id);
+  const seen = new Map<string, (typeof menuItems)>();
+  for (const item of gItems) {
+    if (!seen.has(item.section)) seen.set(item.section, []);
+    seen.get(item.section)!.push(item);
+  }
+  const sections = [...seen.entries()].map(([sectionName, items]) => ({
+    name: sectionName,
+    gujaratiName: items[0].gujaratiSection,
+    note: items[0].sectionNote,
+    gujaratiNote: items[0].gujaratiSectionNote,
+    hasHalfFull: items.some(i => i.halfPrice !== null),
+    items,
   }));
-}
+  return { ...g, sections };
+});
 ---
 
-<Layout title="Signature Menu | Grill & Chill Surat" activeTab="menu" description="Explore our extensive menu featuring premium Punjabi specialties, authentic Chinese delicacies, tandoor specials, and sizzling chicken grills in Surat.">
-  <!-- Hero Header -->
-  <header class="relative pt-40 pb-20 px-6 text-center bg-[#200001] overflow-hidden">
-    <div class="absolute inset-0 opacity-10 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuByV2AkjRfEebHWexlXiOUcrgDogXMDnl5XA9qTh_28gTHN8KZJIVy5KMsL8I_pP6ycJqsPUYxON007Zx-FlZJj6x6tkILUPHJiqhpTD3wcU1wNt1iiC3aX9O17ZqMyF9npuhZErvRiScs3gy6q_pcqadpGgyZcjvzIi2KFSdN0y2X0d46TzkF9kHyb_JdWepDQoFQ17LLP36dDqSFrBclB55jOqgey4eO9r5Sp3K8vbDz_UINhA6frG3cDhdXxkIL9MEQlhkLHfZk');"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-[#200001]/90"></div>
-    
-    <div class="relative z-10 max-w-4xl mx-auto space-y-4">
-      <span class="inline-block px-4 py-1.5 border border-primary/20 rounded-full text-secondary-fixed text-xs font-label uppercase tracking-[0.3em]">
-        The Heritage of Fire &amp; Spice
-      </span>
-      <h1 class="text-4xl sm:text-6xl md:text-8xl font-black font-headline text-on-surface leading-none uppercase tracking-tighter">
-        Our <span class="text-primary italic font-normal">Signature</span> Menu
-      </h1>
-      <p class="font-body text-on-surface-variant max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
-        Indulge in a curated collection of culinary masterpieces. From wok-fired Chinese noodles to traditional slow-cooked Punjabi curries.
-      </p>
-    </div>
-  </header>
-
-  <!-- Interactive Search and Filter Panel -->
-  <section class="sticky top-[72px] md:top-[80px] z-30 bg-surface/90 backdrop-blur-xl border-y border-outline-variant/10 py-4 px-4 md:px-8">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-4 items-center justify-between">
-      <!-- Search Input -->
-      <div class="relative w-full md:max-w-xs">
-        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
-        <input 
-          id="menu-search"
-          type="text" 
-          placeholder="Search menu..." 
-          class="w-full pl-10 pr-4 py-3 rounded-full bg-surface-container-high border border-outline-variant/10 text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary/50 text-sm font-body transition-colors"
-        />
+<Layout
+  title="Complete Menu | Grill & Chill Surat"
+  activeTab="menu"
+  description="Browse all 137 dishes from Grill & Chill Surat — Tandoor & Kebabs, Thalis, Chicken Gravy, Matka Biryani, Paneer & Veg Mains, Indo-Chinese & Roti."
+>
+  <!-- Compact Forest Menu Header -->
+  <section class="bg-forest text-cream-warm py-8 md:py-12 px-5 md:px-10">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-bronze-light mb-1.5">Dine-In &amp; Takeaway</p>
+        <h1 class="font-headline text-3xl sm:text-5xl font-extrabold text-cream-warm">Our Complete Menu</h1>
+        <p class="text-sm text-cream-warm/80 mt-2">
+          {menuItems.length} freshly cooked dishes &bull; {RESTAURANT.timings}
+        </p>
       </div>
-
-      <!-- Category Filter Tabs -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar w-full md:w-auto pb-1 md:pb-0 px-2 justify-start md:justify-center">
-        <button 
-          class="tab-btn active px-5 py-2.5 rounded-full font-label font-bold text-xs uppercase tracking-widest whitespace-nowrap bg-primary text-on-primary shadow-lg shadow-primary/20 transition-all"
-          data-category="all"
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <span class="px-3.5 py-2 rounded-full bg-white/10 border border-white/15 text-cream-warm">
+          All prices in ₹ &bull; {RESTAURANT.parcelNote}
+        </span>
+        <a
+          href={RESTAURANT_WHATSAPP_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2 rounded-full bg-cream-warm text-forest font-bold hover:bg-white transition-colors"
         >
-          All
-        </button>
-        {categoriesList.map(cat => (
-          <button 
-            class="tab-btn px-5 py-2.5 rounded-full font-label font-bold text-xs uppercase tracking-widest whitespace-nowrap bg-surface-container-high text-on-surface-variant border border-outline-variant/5 hover:bg-surface-container-highest transition-all"
-            data-category={cat.id}
-          >
-            {cat.name}
-          </button>
-        ))}
-      </div>
-
-      <!-- Veg Only Toggle -->
-      <div class="flex items-center gap-3 select-none flex-shrink-0">
-        <span class="text-xs font-label font-bold uppercase tracking-wider text-on-surface-variant">Veg Only</span>
-        <label class="relative inline-flex items-center cursor-pointer">
-          <input type="checkbox" id="veg-only-toggle" class="sr-only peer" />
-          <div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500"></div>
-        </label>
+          Order on WhatsApp
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Menu Grid -->
-  <main class="py-16 px-4 md:px-8 max-w-7xl mx-auto min-h-screen">
-    <div id="menu-container" class="space-y-24">
-      {categoriesList.map(cat => {
-        const subcategories = getSubcategories(cat.id);
-        return (
-          <div class="category-group space-y-16" data-category={cat.id}>
-            <!-- Section Header -->
-            <div class="flex items-center gap-4 border-b border-outline-variant/10 pb-6">
-              <h2 class="text-3xl sm:text-5xl font-headline font-black text-secondary-fixed uppercase tracking-tighter">{cat.name}</h2>
-              <div class="h-1 flex-grow bg-gradient-to-r from-primary/20 to-transparent rounded-full"></div>
-            </div>
+  <!-- Sticky Search & Filter Bar -->
+  <section class="sticky top-16 sm:top-[92px] z-30 bg-cream/95 backdrop-blur-md border-b border-forest/15 py-3 px-4 md:px-10 shadow-sm">
+    <div class="max-w-7xl mx-auto space-y-2.5">
+      <!-- Top Controls: Search + Quick Toggles -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="relative flex-grow sm:max-w-xs">
+          <svg class="w-4 h-4 text-ink-soft absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input
+            id="menu-search"
+            type="text"
+            placeholder="Search dish (e.g. Paneer, Biryani, Naan)..."
+            class="w-full pl-10 pr-8 py-2 rounded-full bg-white border border-forest/20 text-sm text-ink placeholder:text-ink-soft focus:outline-none focus:border-forest"
+          />
+          <button id="menu-search-clear" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-ink-soft hover:text-forest text-sm font-bold" aria-label="Clear search">✕</button>
+        </div>
 
-            <!-- Subcategories bento-grid style layout -->
-            <div class="space-y-12">
-              {subcategories.map(sub => (
-                <div class="subcategory-group space-y-6" data-subcategory={sub.name}>
-                  <h3 class="text-xl sm:text-2xl font-headline font-bold text-primary uppercase tracking-wide border-l-4 border-primary pl-4">{sub.name}</h3>
-                  
-                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {sub.items.map(item => (
-                      <div 
-                        class="menu-card category-item glass-card-spotlight p-6 rounded-2xl border border-white/10 hover:border-primary/20 shadow-xl flex flex-col justify-between hover:-translate-y-1 duration-300 relative overflow-hidden"
-                        data-category={cat.id}
-                        data-name={item.name}
-                        data-description={item.description || ''}
-                        data-veg={item.isVeg ? 'true' : 'false'}
-                      >
-                        <div>
-                          <!-- Card Header -->
-                          <div class="flex justify-between items-start gap-4 mb-3">
-                            <div class="flex items-center gap-2">
-                              {/* Veg / Non-Veg Indicator Dot */}
-                              <span class={`w-3 h-3 rounded-full flex-shrink-0 border ${
-                                item.isVeg 
-                                  ? 'bg-green-500 border-green-300' 
-                                  : 'bg-red-500 border-red-300'
-                              }`} title={item.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}></span>
-                              <h4 class="font-headline font-bold text-lg sm:text-xl text-on-surface leading-tight">{item.name}</h4>
-                            </div>
-                            <span class="font-headline font-bold text-primary whitespace-nowrap">₹{item.price}/-</span>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button
+            id="veg-toggle"
+            type="button"
+            aria-pressed="false"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-forest/20 text-xs font-bold text-ink hover:border-forest transition-colors whitespace-nowrap"
+          >
+            <span class="veg-dot scale-90"></span>
+            Pure Veg
+          </button>
+
+          <button
+            id="bestseller-toggle"
+            type="button"
+            aria-pressed="false"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-forest/20 text-xs font-bold text-ink hover:border-forest transition-colors whitespace-nowrap"
+          >
+            <span class="text-bronze">★</span>
+            Bestsellers
+          </button>
+
+          <button
+            id="lang-toggle"
+            type="button"
+            aria-pressed="false"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-forest text-cream-warm text-xs font-bold transition-colors whitespace-nowrap"
+          >
+            EN | ગુજરાતી
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button
+          class="group-tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-forest text-cream-warm whitespace-nowrap transition-colors"
+          data-group="all"
+        >
+          All ({menuItems.length})
+        </button>
+        {groupedSections.map(g => (
+          <button
+            class="group-tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-forest/15 text-ink-muted hover:text-forest whitespace-nowrap transition-colors"
+            data-group={g.id}
+          >
+            {g.name}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Menu List -->
+  <section class="py-8 md:py-12 px-4 md:px-10 max-w-7xl mx-auto min-h-screen">
+    <div id="menu-groups-wrap" class="space-y-12">
+      {groupedSections.map(group => (
+        <div id={group.id} class="menu-group-block scroll-mt-44 space-y-5" data-group={group.id}>
+          <div class="flex items-center gap-3">
+            <h2 class="font-headline text-xl sm:text-2xl font-extrabold text-forest">{group.name}</h2>
+            <div class="h-px flex-grow bg-forest/20"></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+            {group.sections.map(sec => (
+              <section class="menu-section-card editorial-card p-5 sm:p-6">
+                <h3 class="font-headline text-lg sm:text-xl font-extrabold text-forest border-b-2 border-forest pb-2 mb-2 flex items-baseline justify-between gap-2">
+                  <span class="lang-en">{sec.name}</span>
+                  <span class="lang-gu hidden font-body font-bold">{sec.gujaratiName}</span>
+                  <span class="section-count text-xs font-semibold text-ink-soft font-body">{sec.items.length} items</span>
+                </h3>
+
+                {sec.hasHalfFull && (
+                  <div class="flex items-center justify-between text-xs font-semibold text-ink-muted py-1 border-b border-forest/10 mb-1">
+                    <span class="lang-en italic">{sec.note}</span>
+                    <span class="lang-gu hidden italic">{sec.gujaratiNote}</span>
+                    <div class="flex gap-4 tabular-nums">
+                      <span class="w-11 text-right">Half</span>
+                      <span class="w-11 text-right">Full</span>
+                    </div>
+                  </div>
+                )}
+
+                <div class="divide-y divide-forest/10">
+                  {sec.items.map(item => (
+                    <div
+                      class="menu-item py-2.5 flex items-start justify-between gap-3"
+                      data-group={item.group}
+                      data-veg={item.isVeg ? 'true' : 'false'}
+                      data-best={item.isBestseller ? 'true' : 'false'}
+                      data-search={`${item.name} ${item.gujaratiName} ${item.section} ${item.description}`.toLowerCase()}
+                    >
+                      <div class="flex items-start gap-2.5 min-w-0">
+                        <span class={`${item.isVeg ? 'veg-dot' : 'nonveg-dot'} mt-1`} title={item.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}></span>
+                        <div class="min-w-0">
+                          <div class="flex items-center flex-wrap gap-1.5 leading-snug">
+                            <span class="lang-en font-semibold text-sm sm:text-[15px] text-ink">{item.name}</span>
+                            <span class="lang-gu hidden font-semibold text-sm sm:text-[15px] text-ink">{item.gujaratiName}</span>
+                            {item.isBestseller && <span class="text-bronze text-sm leading-none" title="Bestseller">★</span>}
+                            {item.isSpicy && (
+                              <svg class="w-3.5 h-3.5 inline-block flex-shrink-0" viewBox="0 0 16 16" aria-label="Spicy">
+                                <path fill="#2E7D4F" d="M10.5 1.2c.3.9-.1 1.9-.9 2.4.7.2 1.3.7 1.6 1.4l-2.6-.7c-.5-.1-.9-.5-1.1-.9.9-.1 1.6-.6 1.9-1.5.2-.5.7-.9 1.1-.7z" />
+                                <path fill="#C02820" d="M8.5 4.2c1.6.2 2.8 1.3 2.5 3.1-.5 3.2-3 6.2-7.8 7.3-.6.1-1.1-.3-.8-.8 1.9-2.4 3.2-4.8 3.6-7.6.2-1.3 1.2-2.2 2.5-2z" />
+                              </svg>
+                            )}
                           </div>
-
-                          {/* Description */}
                           {item.description && (
-                            <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed mb-4">{item.description}</p>
-                          )}
-                        </div>
-
-                        {/* Badges / Labels */}
-                        <div class="flex flex-wrap gap-2 mt-4">
-                          {item.isChefSpecial && (
-                            <span class="px-2.5 py-1 bg-primary/10 text-primary text-[10px] font-label font-bold uppercase tracking-wider rounded-full border border-primary/20">Chef Special</span>
-                          )}
-                          {item.isPopular && (
-                            <span class="px-2.5 py-1 bg-secondary-fixed/15 text-secondary-fixed text-[10px] font-label font-bold uppercase tracking-wider rounded-full border border-secondary-fixed/20">Popular</span>
-                          )}
-                          {item.label && (
-                            <span class="px-2.5 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-label font-semibold tracking-wide rounded-full border border-outline-variant/10">{item.label}</span>
+                            <>
+                              <p class="lang-en text-xs text-ink-muted mt-0.5 leading-relaxed">{item.description}</p>
+                              <p class="lang-gu hidden text-xs text-ink-muted mt-0.5 leading-relaxed">{item.gujaratiDescription}</p>
+                            </>
                           )}
                         </div>
                       </div>
-                    ))}
-                  </div>
+
+                      {item.halfPrice !== null && item.fullPrice !== null ? (
+                        <div class="flex gap-4 font-headline font-bold text-sm sm:text-[15px] text-forest tabular-nums flex-shrink-0">
+                          <span class="w-11 text-right">₹{item.halfPrice}</span>
+                          <span class="w-11 text-right">₹{item.fullPrice}</span>
+                        </div>
+                      ) : (
+                        <span class="font-headline font-bold text-sm sm:text-[15px] text-forest tabular-nums whitespace-nowrap flex-shrink-0">
+                          {item.price}
+                        </span>
+                      )}
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </section>
+            ))}
           </div>
-        );
-      })}
+        </div>
+      ))}
     </div>
 
     <!-- Empty Search State -->
-    <div id="empty-state" class="hidden text-center py-20">
-      <span class="material-symbols-outlined text-6xl text-on-surface-variant/30 mb-4 block">restaurant_menu</span>
-      <h3 class="text-2xl font-headline font-bold text-on-surface uppercase tracking-wider">No dishes found</h3>
-      <p class="text-on-surface-variant font-body mt-2">Try adjusting your search keywords or category filters.</p>
+    <div id="empty-state" class="hidden text-center py-16 editorial-card max-w-md mx-auto p-8 my-8">
+      <h3 class="font-headline text-xl font-extrabold text-forest mb-2">No matching dishes</h3>
+      <p class="text-sm text-ink-muted mb-5">Try another dish name or clear your filters.</p>
+      <button id="reset-filters-btn" class="px-6 py-2.5 rounded-full bg-forest text-cream-warm text-xs font-bold uppercase tracking-wider">
+        Show All Dishes
+      </button>
     </div>
-  </main>
 
-  <!-- Client-side filter, search and tab switching logic -->
+    <!-- Bottom Menu Legend -->
+    <div class="mt-12 editorial-card p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-muted">
+      <div class="flex flex-wrap items-center justify-center gap-5 font-semibold text-ink">
+        <span class="inline-flex items-center gap-1.5"><span class="veg-dot scale-90"></span> Veg</span>
+        <span class="inline-flex items-center gap-1.5"><span class="nonveg-dot scale-90"></span> Non-Veg</span>
+        <span class="inline-flex items-center gap-1"><span class="text-bronze text-sm">★</span> Bestseller</span>
+        <span class="inline-flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 16 16"><path fill="#2E7D4F" d="M10.5 1.2c.3.9-.1 1.9-.9 2.4.7.2 1.3.7 1.6 1.4l-2.6-.7c-.5-.1-.9-.5-1.1-.9.9-.1 1.6-.6 1.9-1.5.2-.5.7-.9 1.1-.7z" /><path fill="#C02820" d="M8.5 4.2c1.6.2 2.8 1.3 2.5 3.1-.5 3.2-3 6.2-7.8 7.3-.6.1-1.1-.3-.8-.8 1.9-2.4 3.2-4.8 3.6-7.6.2-1.3 1.2-2.2 2.5-2z" /></svg>
+          Spicy
+        </span>
+      </div>
+      <p class="text-center sm:text-right">
+        All prices in ₹ &bull; {RESTAURANT.parcelNote} &bull; FSSAI Lic. No. {RESTAURANT.fssai}
+      </p>
+    </div>
+  </section>
+
   <script>
-    function setupMenuFilters() {
+    function initInteractiveMenu() {
       const searchInput = document.getElementById('menu-search') as HTMLInputElement | null;
-      const vegToggle = document.getElementById('veg-only-toggle') as HTMLInputElement | null;
-      const tabButtons = document.querySelectorAll('.tab-btn');
-      const cards = document.querySelectorAll('.menu-card');
-      const subcategories = document.querySelectorAll('.subcategory-group');
-      const categories = document.querySelectorAll('.category-group');
+      const clearSearchBtn = document.getElementById('menu-search-clear');
+      const vegBtn = document.getElementById('veg-toggle');
+      const bestBtn = document.getElementById('bestseller-toggle');
+      const langBtn = document.getElementById('lang-toggle');
+      const groupBtns = document.querySelectorAll('.group-tab-btn');
+      const items = document.querySelectorAll('.menu-item');
+      const sectionCards = document.querySelectorAll('.menu-section-card');
+      const groupBlocks = document.querySelectorAll('.menu-group-block');
       const emptyState = document.getElementById('empty-state');
+      const resetBtn = document.getElementById('reset-filters-btn');
 
-      if (!searchInput || !vegToggle || !emptyState) return;
+      if (!searchInput || !vegBtn || !bestBtn || !langBtn || !emptyState) return;
 
-      let activeCategory = 'all';
+      let activeGroup = 'all';
+      let vegOnly = false;
+      let bestOnly = false;
+      let isGujarati = false;
 
-      // Function to execute the filtering logic
-      function filterMenu() {
-        if (!searchInput || !vegToggle || !emptyState) return;
-        const query = searchInput.value.toLowerCase().trim();
-        const vegOnly = vegToggle.checked;
-        let visibleCount = 0;
+      function applyFilters() {
+        const query = searchInput!.value.trim().toLowerCase();
+        if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', query.length === 0);
 
-        cards.forEach(cardEl => {
-          const card = cardEl as HTMLElement;
-          const category = card.dataset.category;
-          const name = card.dataset.name?.toLowerCase() || '';
-          const desc = card.dataset.description?.toLowerCase() || '';
-          const isVeg = card.dataset.veg === 'true';
+        let totalVisible = 0;
 
-          const matchesCategory = activeCategory === 'all' || category === activeCategory;
-          const matchesSearch = name.includes(query) || desc.includes(query);
-          const matchesVeg = !vegOnly || isVeg;
+        items.forEach(el => {
+          const item = el as HTMLElement;
+          const matchesGroup = activeGroup === 'all' || item.dataset.group === activeGroup;
+          const matchesVeg = !vegOnly || item.dataset.veg === 'true';
+          const matchesBest = !bestOnly || item.dataset.best === 'true';
+          const matchesQuery = !query || (item.dataset.search || '').includes(query);
 
-          if (matchesCategory && matchesSearch && matchesVeg) {
-            card.classList.remove('hidden');
-            visibleCount++;
-          } else {
-            card.classList.add('hidden');
-          }
+          const visible = matchesGroup && matchesVeg && matchesBest && matchesQuery;
+          item.classList.toggle('hidden', !visible);
+          if (visible) totalVisible++;
         });
 
-        // Hide empty subcategories
-        subcategories.forEach(sub => {
-          const visibleCards = sub.querySelectorAll('.menu-card:not(.hidden)');
-          if (visibleCards.length > 0) {
-            sub.classList.remove('hidden');
-          } else {
-            sub.classList.add('hidden');
-          }
+        sectionCards.forEach(card => {
+          const vis = card.querySelectorAll('.menu-item:not(.hidden)').length;
+          card.classList.toggle('hidden', vis === 0);
+          const cntEl = card.querySelector('.section-count');
+          if (cntEl) cntEl.textContent = `${vis} ${vis === 1 ? 'item' : 'items'}`;
         });
 
-        // Hide empty categories
-        categories.forEach(cat => {
-          const visibleSubs = cat.querySelectorAll('.subcategory-group:not(.hidden)');
-          if (visibleSubs.length > 0) {
-            cat.classList.remove('hidden');
-          } else {
-            cat.classList.add('hidden');
-          }
+        groupBlocks.forEach(block => {
+          const vis = block.querySelectorAll('.menu-section-card:not(.hidden)').length;
+          block.classList.toggle('hidden', vis === 0);
         });
 
-        // Toggle Empty State
-        if (visibleCount === 0) {
-          emptyState.classList.remove('hidden');
-        } else {
-          emptyState.classList.add('hidden');
-        }
+        emptyState!.classList.toggle('hidden', totalVisible > 0);
       }
 
-      // Tab switcher click listener
-      tabButtons.forEach(btnEl => {
-        const btn = btnEl as HTMLElement;
+      function setGroupTabUI(groupId: string) {
+        activeGroup = groupId;
+        groupBtns.forEach(btn => {
+          const b = btn as HTMLElement;
+          const active = b.dataset.group === groupId;
+          b.className = active
+            ? 'group-tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-forest text-cream-warm whitespace-nowrap transition-colors'
+            : 'group-tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-forest/15 text-ink-muted hover:text-forest whitespace-nowrap transition-colors';
+        });
+        applyFilters();
+      }
+
+      groupBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-          tabButtons.forEach(b => {
-            b.classList.remove('active', 'bg-primary', 'text-on-primary', 'shadow-lg', 'shadow-primary/20');
-            b.classList.add('bg-surface-container-high', 'text-on-surface-variant', 'border', 'border-outline-variant/5');
-          });
-
-          btn.classList.add('active', 'bg-primary', 'text-on-primary', 'shadow-lg', 'shadow-primary/20');
-          btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant', 'border', 'border-outline-variant/5');
-
-          activeCategory = btn.dataset.category || 'all';
-          filterMenu();
+          setGroupTabUI((btn as HTMLElement).dataset.group || 'all');
         });
       });
 
-      // Search & Toggle listeners
-      searchInput.addEventListener('input', filterMenu);
-      vegToggle.addEventListener('change', filterMenu);
+      vegBtn.addEventListener('click', () => {
+        vegOnly = !vegOnly;
+        vegBtn.setAttribute('aria-pressed', String(vegOnly));
+        vegBtn.className = vegOnly
+          ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-veg text-white border border-veg text-xs font-bold transition-colors whitespace-nowrap'
+          : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-forest/20 text-xs font-bold text-ink hover:border-forest transition-colors whitespace-nowrap';
+        applyFilters();
+      });
+
+      bestBtn.addEventListener('click', () => {
+        bestOnly = !bestOnly;
+        bestBtn.setAttribute('aria-pressed', String(bestOnly));
+        bestBtn.className = bestOnly
+          ? 'inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-bronze text-white border border-bronze text-xs font-bold transition-colors whitespace-nowrap'
+          : 'inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-forest/20 text-xs font-bold text-ink hover:border-forest transition-colors whitespace-nowrap';
+        applyFilters();
+      });
+
+      langBtn.addEventListener('click', () => {
+        isGujarati = !isGujarati;
+        langBtn.setAttribute('aria-pressed', String(isGujarati));
+        langBtn.textContent = isGujarati ? 'ગુજરાતી ✓ | EN' : 'EN | ગુજરાતી';
+        document.querySelectorAll('.lang-en').forEach(el => el.classList.toggle('hidden', isGujarati));
+        document.querySelectorAll('.lang-gu').forEach(el => el.classList.toggle('hidden', !isGujarati));
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      clearSearchBtn?.addEventListener('click', () => {
+        searchInput.value = '';
+        applyFilters();
+        searchInput.focus();
+      });
+
+      resetBtn?.addEventListener('click', () => {
+        searchInput.value = '';
+        if (vegOnly) vegBtn.click();
+        if (bestOnly) bestBtn.click();
+        setGroupTabUI('all');
+      });
+
+      // Support hash deep links from homepage (e.g. /menu#tandoor-starters)
+      const hash = window.location.hash.replace('#', '');
+      const validGroups = ['thalis-rolls', 'tandoor-starters', 'chicken-matka', 'punjabi-veg', 'chinese', 'breads-rice-sides'];
+      if (validGroups.includes(hash)) {
+        setGroupTabUI(hash);
+      } else if (hash === 'punjabi') {
+        setGroupTabUI('punjabi-veg');
+      } else if (hash === 'chicken') {
+        setGroupTabUI('chicken-matka');
+      }
     }
 
-    setupMenuFilters();
-    document.addEventListener('astro:after-swap', setupMenuFilters);
+    document.addEventListener('DOMContentLoaded', initInteractiveMenu);
+    document.addEventListener('astro:after-swap', initInteractiveMenu);
   </script>
 </Layout>

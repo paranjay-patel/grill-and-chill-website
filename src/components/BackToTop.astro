@@ -1,10 +1,13 @@
-<button id="back-to-top-btn" class="fixed right-6 bottom-6 z-50 w-12 h-12 rounded-full bg-[#310002] border border-primary/20 text-[#FFB3AC] flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 opacity-0 pointer-events-none translate-y-4" aria-label="Scroll back to top">
-  <!-- Circular scroll progress border -->
-  <svg class="absolute inset-0 w-full h-full -rotate-90">
-    <circle cx="24" cy="24" r="22" stroke="rgba(255, 179, 172, 0.1)" stroke-width="2" fill="transparent" />
-    <circle id="scroll-progress-circle" cx="24" cy="24" r="22" stroke="#FFB3AC" stroke-width="2" fill="transparent" stroke-dasharray="138" stroke-dashoffset="138" stroke-linecap="round" />
+<button
+  id="back-to-top-btn"
+  class="fixed right-4 md:right-6 bottom-20 md:bottom-6 z-40 w-11 h-11 rounded-full bg-forest text-cream-warm flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-105 opacity-0 pointer-events-none translate-y-4"
+  aria-label="Scroll back to top"
+>
+  <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 44 44">
+    <circle cx="22" cy="22" r="20" stroke="rgba(241, 231, 213, 0.2)" stroke-width="2" fill="transparent" />
+    <circle id="scroll-progress-circle" cx="22" cy="22" r="20" stroke="#C8A260" stroke-width="2.2" fill="transparent" stroke-dasharray="126" stroke-dashoffset="126" stroke-linecap="round" />
   </svg>
-  <span class="material-symbols-outlined relative z-10">arrow_upward</span>
+  <svg class="w-4 h-4 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 
 <script>
@@ -13,17 +16,13 @@
     const circle = document.getElementById('scroll-progress-circle');
     if (!btn || !circle) return;
 
-    // Radius = 22, circumference = 2 * PI * r = ~138
-    const circumference = 138;
-    
+    const circumference = 126;
     function updateProgress() {
       const scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
       const scrollVal = window.scrollY;
-      
       if (scrollTotal <= 0) return;
 
-      const progress = scrollVal / scrollTotal;
-      const offset = circumference - (progress * circumference);
+      const offset = circumference - ((scrollVal / scrollTotal) * circumference);
       circle.setAttribute('stroke-dashoffset', offset.toString());
 
       if (scrollVal > 300) {
@@ -35,16 +34,9 @@
       }
     }
 
-    // Use passive scroll listener for better performance
     window.addEventListener('scroll', updateProgress, { passive: true });
-    updateProgress(); // Initial check
-
-    btn.addEventListener('click', () => {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-    });
+    updateProgress();
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
   document.addEventListener('DOMContentLoaded', initBackToTop);
