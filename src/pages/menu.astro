@@ -29,13 +29,44 @@ const groupedSections = groups.map(g => {
   }));
   return { ...g, sections };
 });
+
+const menuSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Menu',
+  name: 'Grill & Chill Surat — Complete Menu',
+  url: 'https://grillandchill.in/menu',
+  inLanguage: ['en', 'gu'],
+  hasMenuSection: groupedSections.flatMap(g =>
+    g.sections.map(sec => ({
+      '@type': 'MenuSection',
+      name: sec.name,
+      hasMenuItem: sec.items.map(item => ({
+        '@type': 'MenuItem',
+        name: item.name,
+        ...(item.description ? { description: item.description } : {}),
+        ...(item.isVeg ? { suitableForDiet: 'https://schema.org/VegetarianDiet' } : {}),
+        offers: item.halfPrice !== null && item.fullPrice !== null
+          ? [
+              { '@type': 'Offer', name: 'Half', price: String(item.halfPrice), priceCurrency: 'INR' },
+              { '@type': 'Offer', name: 'Full', price: String(item.fullPrice), priceCurrency: 'INR' },
+            ]
+          : {
+              '@type': 'Offer',
+              price: item.price.replace(/[^\d]/g, ''),
+              priceCurrency: 'INR',
+            },
+      })),
+    }))
+  ),
+};
 ---
 
 <Layout
-  title="Complete Menu | Grill & Chill Surat"
+  title="Menu & Prices | Chicken Tikka, Butter Chicken, Biryani & Veg – Grill & Chill Surat"
   activeTab="menu"
-  description="Browse the complete menu from Grill & Chill Surat — Tandoor & Kebabs, Thalis, Chicken Gravy, Matka Biryani, Paneer & Veg Mains, Indo-Chinese & Roti."
+  description="Complete menu & prices of Grill & Chill near VR Mall, Magdalla, Surat — charcoal chicken tikka, tandoori leg, butter chicken, matka biryani, mutton, paneer angara, veg & non-veg thalis, Indo-Chinese & naan."
 >
+  <script type="application/ld+json" set:html={JSON.stringify(menuSchema)} is:inline />
   <!-- Compact Forest Menu Header -->
   <section class="bg-forest text-cream-warm py-8 md:py-12 px-5 md:px-10">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-4">

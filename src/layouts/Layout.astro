@@ -19,10 +19,10 @@ interface Props {
 }
 
 const {
-  title = 'Grill & Chill | Authentic Punjabi, Tandoori & Chinese in Magdalla, Surat',
-  description = 'Freshly cooked Tandoori Tikka, Punjabi curries, Matka Biryani, Thalis, and Indo-Chinese in Magdalla, Dumas Road, Surat. Dine-in, takeaway, tiffin & catering.',
+  title = 'Grill & Chill | Best Non-Veg, Chicken Tikka & Punjabi Restaurant in Surat',
+  description = 'Craving chicken tikka, butter chicken, matka biryani, veg thalis or Indo-Chinese in Surat? Visit Grill & Chill near VR Mall, Magdalla, Dumas Road. Dine-in, takeaway, Swiggy delivery, tiffin & catering.',
   activeTab = 'home',
-  ogImage = 'https://grillandchill.in/assets/images/logo-cream.png',
+  ogImage = 'https://grillandchill.in/assets/images/og-cover.jpg',
 } = Astro.props;
 
 const canonicalURL = new URL(
@@ -46,8 +46,13 @@ const navItems = [
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="keywords" content="Grill and Chill Surat, Magdalla restaurant, tandoori tikka Surat, punjabi restaurant near VR Mall Surat, matka biryani Surat, tiffin service Magdalla, catering Surat" />
+  <meta name="keywords" content="Grill and Chill Surat, best non veg restaurant in Surat, chicken restaurant near VR Mall Surat, tandoori chicken Magdalla, chicken tikka Dumas Road, butter chicken Surat, matka biryani Surat, punjabi restaurant Magdalla, veg thali Surat, Indo-Chinese Surat, tiffin service Magdalla, catering services Surat" />
   <meta name="author" content="Grill & Chill" />
+  <meta name="robots" content="index, follow" />
+  <meta name="geo.region" content="IN-GJ" />
+  <meta name="geo.placename" content="Magdalla, Surat, Gujarat" />
+  <meta name="geo.position" content="21.146208;72.759325" />
+  <meta name="ICBM" content="21.146208, 72.759325" />
   <meta name="theme-color" content="#1C4130" />
   <link rel="canonical" href={canonicalURL.href} />
 
@@ -79,12 +84,32 @@ const navItems = [
     "@context": "https://schema.org",
     "@type": "Restaurant",
     "name": "Grill & Chill",
-    "image": "https://grillandchill.in/assets/images/favicon.png",
+    "image": [
+      "https://grillandchill.in/assets/images/og-cover.jpg",
+      "https://grillandchill.in/assets/images/favicon.png"
+    ],
     "url": "https://grillandchill.in",
     "telephone": "+918980356776",
-    "priceRange": "$$",
+    "priceRange": "₹₹",
+    "currenciesAccepted": "INR",
+    "paymentAccepted": "Cash, UPI, Credit Card, Debit Card",
+    "acceptsReservations": "True",
     "menu": "https://grillandchill.in/menu",
-    "servesCuisine": ["Punjabi", "Tandoori", "Indian", "Indo-Chinese"],
+    "hasMap": "https://www.google.com/maps/place/Grill+%26+Chill/@21.146208,72.759325,15z/data=!4m6!3m5!1s0x3be0527f87e48501:0xcce1104d05e07735!8m2!3d21.146208!4d72.759325!16s%2Fg%2F11c6t0k6d4",
+    "servesCuisine": ["North Indian", "Punjabi", "Tandoori", "Non-Veg", "Mughlai", "Indo-Chinese", "Biryani"],
+    "areaServed": ["Magdalla", "Dumas Road", "Vesu", "Piplod", "Adajan", "Pal", "Surat"],
+    "potentialAction": {
+      "@type": "OrderAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://www.swiggy.com/city/surat/grill-and-chill-piplod-rest1492850",
+        "actionPlatform": [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/IOSPlatform",
+          "http://schema.org/AndroidPlatform"
+        ]
+      }
+    },
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Grill & Chill, Near VR Mall, Magdalla, Dumas Road",
@@ -113,7 +138,9 @@ const navItems = [
       }
     ],
     "sameAs": [
-      "https://www.instagram.com/grill.and.chill_/"
+      "https://www.instagram.com/grill.and.chill_/",
+      "https://www.swiggy.com/city/surat/grill-and-chill-piplod-rest1492850",
+      "https://share.google/0E6jicH0EZ0CzsQ3f"
     ]
   }
   </script>

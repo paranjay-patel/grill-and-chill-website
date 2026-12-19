@@ -62,9 +62,42 @@ const signatureCategories = [
     alt: 'Veg Hakka Noodles, Manchurian, Paneer Chilli and Tikka Roll in daylight',
   },
 ];
+const faqs = [
+  {
+    q: 'Where is Grill & Chill located in Surat?',
+    a: 'We are located near VR Mall, Magdalla, Dumas Road, Surat, Gujarat 395007 — easy to reach from Piplod, Vesu, Dumas, and Adajan.',
+  },
+  {
+    q: 'What are Grill & Chill opening hours?',
+    a: 'We are open daily from 11:00 AM to 4:00 PM for lunch and 6:00 PM to 11:00 PM for dinner.',
+  },
+  {
+    q: 'Do you serve both Chicken (Non-Veg) and Pure Veg food?',
+    a: 'Yes! Our menu features charcoal-grilled chicken tikka, tandoori leg, butter chicken, matka chicken & mutton biryani, prawns, egg specials, plus a full pure-veg range of paneer gravies, Punjabi thalis, and Indo-Chinese.',
+  },
+  {
+    q: 'How can I order online or book catering/tiffin?',
+    a: 'Order doorstep delivery through our Swiggy page, or call/WhatsApp +91 89803 56776 for takeaway pre-orders at dine-in prices, daily office tiffins, and small-party catering (20–100 guests).',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(f => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 
-<Layout title="Grill & Chill | Punjabi, Tandoori & Indo-Chinese in Magdalla, Surat" activeTab="home">
+<Layout
+  title="Grill & Chill | Best Non-Veg, Chicken Tikka & Punjabi Restaurant in Surat"
+  description="Looking for the best chicken tikka, butter chicken, matka biryani, veg thalis or Indo-Chinese near VR Mall, Magdalla, Dumas Road, Surat? Dine-in, takeaway, Swiggy delivery, tiffin & catering."
+  activeTab="home"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />
   <!-- Hero Section -->
   <section class="bg-forest text-cream-warm py-10 md:py-16 px-5 md:px-10">
     <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -521,6 +554,27 @@ const signatureCategories = [
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Local FAQ (SEO + Helpful for Visitors) -->
+  <section class="py-12 md:py-16 px-5 md:px-10 bg-cream border-t border-forest/10">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-8">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-bronze mb-2">Good to Know</p>
+        <h2 class="font-headline text-2xl sm:text-3xl font-extrabold text-forest">Frequently Asked Questions</h2>
+      </div>
+      <div class="space-y-3">
+        {faqs.map(f => (
+          <details class="editorial-card group p-5 open:border-forest/30 transition-colors">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-headline font-bold text-sm sm:text-base text-forest">
+              <span>{f.q}</span>
+              <span class="text-bronze text-lg leading-none transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="text-xs sm:text-sm text-ink-muted leading-relaxed mt-3 pt-3 border-t border-forest/10">{f.a}</p>
+          </details>
+        ))}
       </div>
     </div>
   </section>
