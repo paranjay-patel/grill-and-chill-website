@@ -1,7 +1,7 @@
 [
   {
     "id": "103-non-veg-thali",
-    "name": "Non Veg. Thali",
+    "name": "Non-Veg. Thali",
     "gujaratiName": "નોન-વેજ થાળી",
     "group": "thalis-rolls",
     "groupName": "Thalis & Rolls",
@@ -941,7 +941,7 @@
   },
   {
     "id": "093-chicken-buna-masala-bl",
-    "name": "Chicken Buna Masala (BL)",
+    "name": "Chicken Bhuna Masala (BL)",
     "gujaratiName": "ચીકન ભુના મસાલા",
     "group": "chicken-matka",
     "groupName": "Chicken Gravy & Matka",
@@ -1021,8 +1021,8 @@
   },
   {
     "id": "097-zhinga-biryani-9-pcs",
-    "name": "Zhinga Biryani",
-    "gujaratiName": "ઝીંગા બીરયાની",
+    "name": "Zhinga (Prawns) Biryani",
+    "gujaratiName": "ઝીંગા (પ્રોન્સ) બીરયાની",
     "group": "chicken-matka",
     "groupName": "Chicken Gravy & Matka",
     "section": "Matka Biryani",
